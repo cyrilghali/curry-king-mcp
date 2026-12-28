@@ -1,0 +1,778 @@
+[
+ {
+  "name": "plain",
+  "items": [
+   {
+    "product_id": "k6d2vo5frKl706Kxdntf",
+    "quantity": 2,
+    "options": []
+   }
+  ],
+  "expected": {
+   "paymentIntentId": null,
+   "createdAt": "__SERVER_TIMESTAMP__",
+   "confirmedAt": "__SERVER_TIMESTAMP__",
+   "isPaid": false,
+   "isClosed": false,
+   "paidAt": null,
+   "orderType": 1,
+   "comment": "Sans coriandre",
+   "cartOption": [],
+   "products": [
+    {
+     "id": "k6d2vo5frKl706Kxdntf",
+     "quantity": 2,
+     "name": "Naan fromage",
+     "description": "Galette de farine de blé fourrée au fromage",
+     "comment": "",
+     "unitPrice": 3.5,
+     "unitPriceHT": 3.18,
+     "discount": null,
+     "tableDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2Fk6d2vo5frKl706Kxdntf.jpeg?alt=media&token=352cdd30-7021-4184-aab1-608d24bbd210"
+     },
+     "rubric": [],
+     "total": 7,
+     "totalHT": 6.36,
+     "totalVat": 0.6399999999999997,
+     "subtotal": 7,
+     "subtotalHT": 6.36,
+     "vat": 10
+    }
+   ],
+   "productNbr": 2,
+   "pickUpTime": "19:30",
+   "canceledReason": 0,
+   "customerNbr": 0,
+   "onlinePayment": false,
+   "orderNbr": 42,
+   "status": 2,
+   "table": "",
+   "discountTotal": 0,
+   "discountCoupon": 0,
+   "subtotal": 7,
+   "discount": 0,
+   "total": 7,
+   "totalHT": 6.36,
+   "totalVat": 0.6399999999999997,
+   "vatDetail": {
+    "10": 0.6399999999999997,
+    "20": 0
+   },
+   "additionalFee": {
+    "total": 0,
+    "totalHT": 0,
+    "totalVat": 0,
+    "vat": 20
+   },
+   "asap": false,
+   "customer": {
+    "id": "",
+    "firstname": "Ada",
+    "lastname": "Test",
+    "email": "ada@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "address": "",
+    "addressComplement": "",
+    "postal": "",
+    "city": "",
+    "deviceFcmToken": null
+   },
+   "coupon": null,
+   "payments": [],
+   "selectedPayment": 2
+  }
+ },
+ {
+  "name": "supplement",
+  "items": [
+   {
+    "product_id": "1bWlicmRsB6BMdQy88YO",
+    "quantity": 2,
+    "options": [
+     "Naan fromage + Boisson"
+    ]
+   },
+   {
+    "product_id": "aj0sUQLxQZrKyErgXbIY",
+    "quantity": 1,
+    "options": []
+   }
+  ],
+  "expected": {
+   "paymentIntentId": null,
+   "createdAt": "__SERVER_TIMESTAMP__",
+   "confirmedAt": "__SERVER_TIMESTAMP__",
+   "isPaid": false,
+   "isClosed": false,
+   "paidAt": null,
+   "orderType": 1,
+   "comment": "Sans coriandre",
+   "cartOption": [],
+   "products": [
+    {
+     "id": "1bWlicmRsB6BMdQy88YO",
+     "quantity": 2,
+     "name": "Butter chicken",
+     "description": "Servi avec du riz basmati. Morceaux de poulet désossés marinés, grillés et préparés dans une sauce noix de cajou à la crème fraîche douce.",
+     "comment": "",
+     "unitPrice": 12.9,
+     "unitPriceHT": 11.73,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2F1bWlicmRsB6BMdQy88YO.jpeg?alt=media&token=fa1bc69b-efa3-4203-9c75-c4b901b52eb5"
+     },
+     "rubric": [
+      {
+       "rubricName": "Supplement",
+       "data": [
+        {
+         "vat": 10,
+         "displayApp": true,
+         "unitPrice": 3.5,
+         "name": "Naan fromage + Boisson",
+         "unitPriceHT": 3.1818181818181817,
+         "checked": true
+        }
+       ]
+      }
+     ],
+     "total": 25.8,
+     "totalHT": 23.46,
+     "totalVat": 2.34,
+     "subtotal": 25.8,
+     "subtotalHT": 23.46,
+     "vat": 10
+    },
+    {
+     "id": "aj0sUQLxQZrKyErgXbIY",
+     "quantity": 1,
+     "name": "Samosa",
+     "description": "2 pièces. Beignets croustillants préparés avec pommes de terre et petits pois.",
+     "comment": "",
+     "unitPrice": 5,
+     "unitPriceHT": 4.55,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "image": {
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2Faj0sUQLxQZrKyErgXbIY.webp?alt=media&token=1580784d-ec17-4dc3-91bc-8c43290ba2a5",
+      "enable": true
+     },
+     "rubric": [],
+     "total": 5,
+     "totalHT": 4.55,
+     "totalVat": 0.4500000000000002,
+     "subtotal": 5,
+     "subtotalHT": 4.55,
+     "vat": 10
+    }
+   ],
+   "productNbr": 3,
+   "pickUpTime": "19:30",
+   "canceledReason": 0,
+   "customerNbr": 0,
+   "onlinePayment": false,
+   "orderNbr": 42,
+   "status": 2,
+   "table": "",
+   "discountTotal": 0,
+   "discountCoupon": 0,
+   "subtotal": 37.8,
+   "discount": 0,
+   "total": 37.8,
+   "totalHT": 34.373636363636365,
+   "totalVat": 3.426363636363633,
+   "vatDetail": {
+    "10": 3.1081818181818184,
+    "20": 0
+   },
+   "additionalFee": {
+    "total": 0,
+    "totalHT": 0,
+    "totalVat": 0,
+    "vat": 20
+   },
+   "asap": false,
+   "customer": {
+    "id": "",
+    "firstname": "Ada",
+    "lastname": "Test",
+    "email": "ada@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "address": "",
+    "addressComplement": "",
+    "postal": "",
+    "city": "",
+    "deviceFcmToken": null
+   },
+   "coupon": null,
+   "payments": [],
+   "selectedPayment": 2
+  }
+ },
+ {
+  "name": "sandwich_with_drink",
+  "items": [
+   {
+    "product_id": "X30Ul0PRfgOzKvWZp1kp",
+    "quantity": 1,
+    "options": [
+     "Coca Cola"
+    ]
+   }
+  ],
+  "expected": {
+   "paymentIntentId": null,
+   "createdAt": "__SERVER_TIMESTAMP__",
+   "confirmedAt": "__SERVER_TIMESTAMP__",
+   "isPaid": false,
+   "isClosed": false,
+   "paidAt": null,
+   "orderType": 1,
+   "comment": "Sans coriandre",
+   "cartOption": [],
+   "products": [
+    {
+     "id": "X30Ul0PRfgOzKvWZp1kp",
+     "quantity": 1,
+     "name": "Sandwich tikka poulet",
+     "description": "Cheese naan avec poulet tikka et boisson 33 cl",
+     "comment": "",
+     "unitPrice": 10,
+     "unitPriceHT": 9.09,
+     "discount": null,
+     "tableDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FX30Ul0PRfgOzKvWZp1kp.jpeg?alt=media&token=0c97d761-193d-425e-9dda-bc8e2f60cb36"
+     },
+     "rubric": [
+      {
+       "rubricName": "Boissons",
+       "data": [
+        {
+         "name": "Coca Cola ",
+         "name_trans": {
+          "CN": "",
+          "KO": "",
+          "IT": "",
+          "PT": "",
+          "JA": "",
+          "DE": "",
+          "ES": "",
+          "EN": ""
+         },
+         "displayApp": true,
+         "unitPriceHT": 0,
+         "vat": 10,
+         "unitPrice": 0,
+         "checked": true
+        }
+       ]
+      }
+     ],
+     "total": 10,
+     "totalHT": 9.09,
+     "totalVat": 0.9100000000000001,
+     "subtotal": 10,
+     "subtotalHT": 9.09,
+     "vat": 10
+    }
+   ],
+   "productNbr": 1,
+   "pickUpTime": "19:30",
+   "canceledReason": 0,
+   "customerNbr": 0,
+   "onlinePayment": false,
+   "orderNbr": 42,
+   "status": 2,
+   "table": "",
+   "discountTotal": 0,
+   "discountCoupon": 0,
+   "subtotal": 10,
+   "discount": 0,
+   "total": 10,
+   "totalHT": 9.09,
+   "totalVat": 0.9100000000000001,
+   "vatDetail": {
+    "10": 0.9100000000000001,
+    "20": 0
+   },
+   "additionalFee": {
+    "total": 0,
+    "totalHT": 0,
+    "totalVat": 0,
+    "vat": 20
+   },
+   "asap": false,
+   "customer": {
+    "id": "",
+    "firstname": "Ada",
+    "lastname": "Test",
+    "email": "ada@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "address": "",
+    "addressComplement": "",
+    "postal": "",
+    "city": "",
+    "deviceFcmToken": null
+   },
+   "coupon": null,
+   "payments": [],
+   "selectedPayment": 2
+  }
+ },
+ {
+  "name": "beer_and_mixed_vat",
+  "items": [
+   {
+    "product_id": "tkZOuEBaPuYTVV3FX9ri",
+    "quantity": 3,
+    "options": []
+   },
+   {
+    "product_id": "iHBWYPNqnwzXS4UblZOb",
+    "quantity": 1,
+    "options": []
+   },
+   {
+    "product_id": "uZiZqbfTvrMUxWP0cJUA",
+    "quantity": 1,
+    "options": []
+   }
+  ],
+  "expected": {
+   "paymentIntentId": null,
+   "createdAt": "__SERVER_TIMESTAMP__",
+   "confirmedAt": "__SERVER_TIMESTAMP__",
+   "isPaid": false,
+   "isClosed": false,
+   "paidAt": null,
+   "orderType": 1,
+   "comment": "Sans coriandre",
+   "cartOption": [],
+   "products": [
+    {
+     "id": "tkZOuEBaPuYTVV3FX9ri",
+     "quantity": 3,
+     "name": "Kingfisher 33 cl",
+     "description": "Bière",
+     "comment": "",
+     "unitPrice": 5,
+     "unitPriceHT": 4.17,
+     "discount": null,
+     "tableDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FtkZOuEBaPuYTVV3FX9ri.jpeg?alt=media&token=a20b7fb6-8255-4d81-97b0-5c6a0a709b61"
+     },
+     "rubric": [],
+     "total": 15,
+     "totalHT": 12.51,
+     "totalVat": 2.49,
+     "subtotal": 15,
+     "subtotalHT": 12.51,
+     "vat": 20
+    },
+    {
+     "id": "iHBWYPNqnwzXS4UblZOb",
+     "quantity": 1,
+     "name": "Agneau korma",
+     "description": "Servi avec du riz basmati. Morceaux d'agneau préparés dans une sauce à base de crème fraîche avec amandes et noix de cajou doux.",
+     "comment": "",
+     "unitPrice": 15.9,
+     "unitPriceHT": 14.45,
+     "discount": null,
+     "tableDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FiHBWYPNqnwzXS4UblZOb.jpg?alt=media&token=053f9a18-4b49-42c9-8f49-d5f42f86cfbd",
+      "enable": true
+     },
+     "rubric": [
+      {
+       "rubricName": "Supplement",
+       "data": []
+      }
+     ],
+     "total": 15.9,
+     "totalHT": 14.45,
+     "totalVat": 1.450000000000001,
+     "subtotal": 15.9,
+     "subtotalHT": 14.45,
+     "vat": 10
+    },
+    {
+     "id": "uZiZqbfTvrMUxWP0cJUA",
+     "quantity": 1,
+     "name": "Lassi Mangue🥭 ",
+     "description": "Boisson à base de yaourt, de lait et de sucre",
+     "comment": "",
+     "unitPrice": 3.5,
+     "unitPriceHT": 3.18,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FuZiZqbfTvrMUxWP0cJUA.jpeg?alt=media&token=2438ab99-6a93-4162-9b46-978315745e2d"
+     },
+     "rubric": [],
+     "total": 3.5,
+     "totalHT": 3.18,
+     "totalVat": 0.31999999999999984,
+     "subtotal": 3.5,
+     "subtotalHT": 3.18,
+     "vat": 10
+    }
+   ],
+   "productNbr": 5,
+   "pickUpTime": "19:30",
+   "canceledReason": 0,
+   "customerNbr": 0,
+   "onlinePayment": false,
+   "orderNbr": 42,
+   "status": 2,
+   "table": "",
+   "discountTotal": 0,
+   "discountCoupon": 0,
+   "subtotal": 34.4,
+   "discount": 0,
+   "total": 34.4,
+   "totalHT": 30.14,
+   "totalVat": 4.260000000000002,
+   "vatDetail": {
+    "10": 1.770000000000001,
+    "20": 2.49
+   },
+   "additionalFee": {
+    "total": 0,
+    "totalHT": 0,
+    "totalVat": 0,
+    "vat": 20
+   },
+   "asap": false,
+   "customer": {
+    "id": "",
+    "firstname": "Ada",
+    "lastname": "Test",
+    "email": "ada@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "address": "",
+    "addressComplement": "",
+    "postal": "",
+    "city": "",
+    "deviceFcmToken": null
+   },
+   "coupon": null,
+   "payments": [],
+   "selectedPayment": 2
+  }
+ },
+ {
+  "name": "many",
+  "items": [
+   {
+    "product_id": "mG19ZwIUH2EB4EebZLv3",
+    "quantity": 1,
+    "options": [
+     "Naan nature + Boisson"
+    ]
+   },
+   {
+    "product_id": "IDXUVZGzj6UqlndHDCre",
+    "quantity": 3,
+    "options": []
+   },
+   {
+    "product_id": "W4UXbue172WoQk5tvpcm",
+    "quantity": 7,
+    "options": []
+   },
+   {
+    "product_id": "wFq14tfKGGfqdcBHe61F",
+    "quantity": 1,
+    "options": []
+   }
+  ],
+  "expected": {
+   "paymentIntentId": null,
+   "createdAt": "__SERVER_TIMESTAMP__",
+   "confirmedAt": "__SERVER_TIMESTAMP__",
+   "isPaid": false,
+   "isClosed": false,
+   "paidAt": null,
+   "orderType": 1,
+   "comment": "Sans coriandre",
+   "cartOption": [],
+   "products": [
+    {
+     "id": "mG19ZwIUH2EB4EebZLv3",
+     "quantity": 1,
+     "name": "Poulet biryani",
+     "description": "Plat complet, poulet préparé délicatement dans une sauce avec amandes, noix de cajou et riz basmati.",
+     "comment": "",
+     "unitPrice": 12.9,
+     "unitPriceHT": 11.73,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FmG19ZwIUH2EB4EebZLv3.jpg?alt=media&token=ffbfa116-f020-466c-aba2-f9346976820b"
+     },
+     "rubric": [
+      {
+       "rubricName": "Supplement",
+       "data": [
+        {
+         "vat": 10,
+         "unitPriceHT": 3.1818181818181817,
+         "displayApp": true,
+         "name": "Naan nature + Boisson",
+         "unitPrice": 3.5,
+         "checked": true
+        }
+       ]
+      }
+     ],
+     "total": 12.9,
+     "totalHT": 11.73,
+     "totalVat": 1.17,
+     "subtotal": 12.9,
+     "subtotalHT": 11.73,
+     "vat": 10
+    },
+    {
+     "id": "IDXUVZGzj6UqlndHDCre",
+     "quantity": 3,
+     "name": "Naan garlic",
+     "description": "Galette de farine de blé et à l'ail",
+     "comment": "",
+     "unitPrice": 3.5,
+     "unitPriceHT": 3.18,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "deliveryDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "image": {
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FIDXUVZGzj6UqlndHDCre.jpeg?alt=media&token=a257d425-b240-4bd3-96d8-22af83ec3119",
+      "enable": true
+     },
+     "rubric": [],
+     "total": 10.5,
+     "totalHT": 9.540000000000001,
+     "totalVat": 0.9599999999999991,
+     "subtotal": 10.5,
+     "subtotalHT": 9.540000000000001,
+     "vat": 10
+    },
+    {
+     "id": "W4UXbue172WoQk5tvpcm",
+     "quantity": 7,
+     "name": "Gulab jamun",
+     "description": "Beignet au lait arrosé de sirop de safran.",
+     "comment": "",
+     "unitPrice": 3.5,
+     "unitPriceHT": 3.18,
+     "discount": null,
+     "tableDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "takeawayDiscount": {
+      "discount": 0,
+      "canDiscount": true
+     },
+     "deliveryDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FW4UXbue172WoQk5tvpcm.jpeg?alt=media&token=bf7e3b43-a355-43d7-88af-b4102d95cc4a"
+     },
+     "rubric": [],
+     "total": 24.5,
+     "totalHT": 22.26,
+     "totalVat": 2.2399999999999984,
+     "subtotal": 24.5,
+     "subtotalHT": 22.26,
+     "vat": 10
+    },
+    {
+     "id": "wFq14tfKGGfqdcBHe61F",
+     "quantity": 1,
+     "name": "Eau 50cl",
+     "description": "",
+     "comment": "",
+     "unitPrice": 1,
+     "unitPriceHT": 0.91,
+     "discount": null,
+     "tableDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "takeawayDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "deliveryDiscount": {
+      "canDiscount": true,
+      "discount": 0
+     },
+     "image": {
+      "enable": true,
+      "path": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FwFq14tfKGGfqdcBHe61F.png?alt=media&token=3ce46431-bc4a-49af-9f9d-632a3a27f271"
+     },
+     "rubric": [],
+     "total": 1,
+     "totalHT": 0.91,
+     "totalVat": 0.08999999999999997,
+     "subtotal": 1,
+     "subtotalHT": 0.91,
+     "vat": 10
+    }
+   ],
+   "productNbr": 12,
+   "pickUpTime": "19:30",
+   "canceledReason": 0,
+   "customerNbr": 0,
+   "onlinePayment": false,
+   "orderNbr": 42,
+   "status": 2,
+   "table": "",
+   "discountTotal": 0,
+   "discountCoupon": 0,
+   "subtotal": 52.4,
+   "discount": 0,
+   "total": 52.4,
+   "totalHT": 47.621818181818185,
+   "totalVat": 4.778181818181814,
+   "vatDetail": {
+    "10": 4.778181818181816,
+    "20": 0
+   },
+   "additionalFee": {
+    "total": 0,
+    "totalHT": 0,
+    "totalVat": 0,
+    "vat": 20
+   },
+   "asap": false,
+   "customer": {
+    "id": "",
+    "firstname": "Ada",
+    "lastname": "Test",
+    "email": "ada@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "address": "",
+    "addressComplement": "",
+    "postal": "",
+    "city": "",
+    "deviceFcmToken": null
+   },
+   "coupon": null,
+   "payments": [],
+   "selectedPayment": 2
+  }
+ }
+]

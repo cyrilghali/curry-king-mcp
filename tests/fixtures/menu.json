@@ -1,0 +1,2364 @@
+{
+ "Category": [
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/AR3pBkaBm2bIPxLvT4BR",
+   "fields": {
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "description": {
+     "stringValue": "Plats à l’agneau servis avec riz basmati"
+    },
+    "index": {
+     "integerValue": "2"
+    },
+    "status": {
+     "integerValue": "1"
+    },
+    "name": {
+     "stringValue": "AGNEAU"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/CW1t5e0SEB7L6Mcp1kUc",
+   "fields": {
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "index": {
+     "integerValue": "8"
+    },
+    "description": {
+     "stringValue": ""
+    },
+    "status": {
+     "integerValue": "1"
+    },
+    "name": {
+     "stringValue": "BOISSONS"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/ChRsrHiVqOp5qHqpxZEv",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "index": {
+     "integerValue": "9"
+    },
+    "name": {
+     "stringValue": "BIERES"
+    },
+    "description": {
+     "stringValue": "Bières en bouteille 33 cl"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/DYIKXAVNPpiBTGwWxCGA",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "description": {
+     "stringValue": "Sandwichs cheese naan avec boisson"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "name": {
+     "stringValue": "SANDWICHS CHEESE NAAN"
+    },
+    "index": {
+     "integerValue": "5"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/IcJRQKWfXjzAnGtz70cH",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "description": {
+     "stringValue": "Entrées | Naan, grillades tandoor et accompagnements"
+    },
+    "index": {
+     "integerValue": "0"
+    },
+    "name": {
+     "stringValue": "ENTREES"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/L3ufuMsxU3aiyY6kHR1s",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "description": {
+     "stringValue": "Plats au poulet servis avec riz basmati"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "name": {
+     "stringValue": "POULET"
+    },
+    "index": {
+     "integerValue": "1"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/RSWVuaaSrMS8uP47wdHZ",
+   "fields": {
+    "description": {
+     "stringValue": "Spécialités street food indiennes"
+    },
+    "status": {
+     "integerValue": "1"
+    },
+    "name": {
+     "stringValue": "INDIAN STREET FOOD"
+    },
+    "index": {
+     "integerValue": "6"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/dUl7zfxJZG7tgjDDuAlU",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "description": {
+     "stringValue": "Cocktails sans alcool"
+    },
+    "name": {
+     "stringValue": "MOCKTAILS SANS ALCOOL"
+    },
+    "index": {
+     "integerValue": "7"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/jwz68n2Rq2GPPQzmRYbO",
+   "fields": {
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "name": {
+     "stringValue": "LASSI"
+    },
+    "status": {
+     "integerValue": "1"
+    },
+    "index": {
+     "integerValue": "8"
+    },
+    "description": {
+     "stringValue": "Boissons à base de yaourt"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/o4kA8vPL4LvnjTyKuntJ",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "description": {
+     "stringValue": "Plats végétariens servis avec riz basmati"
+    },
+    "index": {
+     "integerValue": "4"
+    },
+    "name": {
+     "stringValue": "LEGUMES"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/rFPudegRoZjU0dq8ogWo",
+   "fields": {
+    "status": {
+     "integerValue": "1"
+    },
+    "color": {
+     "stringValue": "lightgrey"
+    },
+    "description": {
+     "stringValue": "Plats de poisson et crevettes servis avec riz basmati"
+    },
+    "name": {
+     "stringValue": "POISSONS ET CREVETTES"
+    },
+    "index": {
+     "integerValue": "3"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Category/ux4ZoRm9WV1iR3rVpvvn",
+   "fields": {
+    "name": {
+     "stringValue": "DESSERTS"
+    },
+    "index": {
+     "integerValue": "7"
+    },
+    "description": {
+     "stringValue": ""
+    },
+    "status": {
+     "integerValue": "1"
+    }
+   }
+  }
+ ],
+ "Product": [
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/1bWlicmRsB6BMdQy88YO",
+   "fields": {
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "supplement": {
+     "stringValue": "Supplement +3.50 : naan et boisson 33cl"
+    },
+    "categoryId": {
+     "stringValue": "L3ufuMsxU3aiyY6kHR1s"
+    },
+    "description": {
+     "stringValue": "Servi avec du riz basmati. Morceaux de poulet désossés marinés, grillés et préparés dans une sauce noix de cajou à la crème fraîche douce."
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPriceHT": {
+     "doubleValue": 11.73
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "rubric": {
+     "arrayValue": {}
+    },
+    "name": {
+     "stringValue": "Butter chicken"
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "unitPrice": {
+     "doubleValue": 12.9
+    },
+    "rubrics": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "f2293942766e4a83f04f"
+       }
+      ]
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "index": {
+     "integerValue": "2"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2F1bWlicmRsB6BMdQy88YO.jpeg?alt=media&token=fa1bc69b-efa3-4203-9c75-c4b901b52eb5"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/4tVbQKQ06raJ5fMoSdOS",
+   "fields": {
+    "categoryId": {
+     "stringValue": "CW1t5e0SEB7L6Mcp1kUc"
+    },
+    "name": {
+     "stringValue": "7Up mojito"
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2F4tVbQKQ06raJ5fMoSdOS.png?alt=media&token=2c42700a-d6ec-4a98-8d3e-d1e226651e9e"
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "index": {
+     "integerValue": "5"
+    },
+    "unitPriceHT": {
+     "doubleValue": 1.82
+    },
+    "description": {
+     "stringValue": ""
+    },
+    "canOrder": {
+     "booleanValue": false
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "2"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/IDXUVZGzj6UqlndHDCre",
+   "fields": {
+    "categoryId": {
+     "stringValue": "IcJRQKWfXjzAnGtz70cH"
+    },
+    "rubric": {
+     "arrayValue": {}
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "unitPriceHT": {
+     "doubleValue": 3.18
+    },
+    "description": {
+     "stringValue": "Galette de farine de blé et à l'ail"
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "unitPrice": {
+     "doubleValue": 3.5
+    },
+    "name": {
+     "stringValue": "Naan garlic"
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FIDXUVZGzj6UqlndHDCre.jpeg?alt=media&token=a257d425-b240-4bd3-96d8-22af83ec3119"
+       },
+       "enable": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "index": {
+     "integerValue": "2"
+    },
+    "canOrder": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/N9YLqr0LWjERRZdaM3qI",
+   "fields": {
+    "unitPrice": {
+     "integerValue": "0"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "path": {
+        "stringValue": ""
+       },
+       "enable": {
+        "booleanValue": false
+       }
+      }
+     }
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "categoryId": {
+     "nullValue": null
+    },
+    "index": {
+     "integerValue": "1792687514295"
+    },
+    "vat": {
+     "integerValue": "0"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "name": {
+     "stringValue": "SANDWICH VEGE NAAN"
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "description": {
+     "stringValue": ""
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "unitPriceHT": {
+     "integerValue": "0"
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/W4UXbue172WoQk5tvpcm",
+   "fields": {
+    "name": {
+     "stringValue": "Gulab jamun"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "description": {
+     "stringValue": "Beignet au lait arrosé de sirop de safran."
+    },
+    "unitPriceHT": {
+     "doubleValue": 3.18
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "unitPrice": {
+     "doubleValue": 3.5
+    },
+    "index": {
+     "integerValue": "0"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FW4UXbue172WoQk5tvpcm.jpeg?alt=media&token=bf7e3b43-a355-43d7-88af-b4102d95cc4a"
+       }
+      }
+     }
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "categoryId": {
+     "stringValue": "ux4ZoRm9WV1iR3rVpvvn"
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/X30Ul0PRfgOzKvWZp1kp",
+   "fields": {
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "index": {
+     "integerValue": "0"
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FX30Ul0PRfgOzKvWZp1kp.jpeg?alt=media&token=0c97d761-193d-425e-9dda-bc8e2f60cb36"
+       }
+      }
+     }
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "name": {
+     "stringValue": "Sandwich tikka poulet"
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "10"
+    },
+    "description": {
+     "stringValue": "Cheese naan avec poulet tikka et boisson 33 cl"
+    },
+    "categoryId": {
+     "stringValue": "DYIKXAVNPpiBTGwWxCGA"
+    },
+    "unitPriceHT": {
+     "doubleValue": 9.09
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "classification": {
+     "mapValue": {
+      "fields": {
+       "spicyLevel": {
+        "integerValue": "1"
+       }
+      }
+     }
+    },
+    "rubrics": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "FmJstNhuii6vI5dAE9b3"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/aj0sUQLxQZrKyErgXbIY",
+   "fields": {
+    "rubric": {
+     "arrayValue": {}
+    },
+    "categoryId": {
+     "stringValue": "RSWVuaaSrMS8uP47wdHZ"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "name": {
+     "stringValue": "Samosa"
+    },
+    "description": {
+     "stringValue": "2 pièces. Beignets croustillants préparés avec pommes de terre et petits pois."
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPriceHT": {
+     "doubleValue": 4.55
+    },
+    "index": {
+     "integerValue": "3"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2Faj0sUQLxQZrKyErgXbIY.webp?alt=media&token=1580784d-ec17-4dc3-91bc-8c43290ba2a5"
+       },
+       "enable": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "5"
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "displayApp": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/iHBWYPNqnwzXS4UblZOb",
+   "fields": {
+    "rubric": {
+     "arrayValue": {}
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "unitPrice": {
+     "doubleValue": 15.9
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FiHBWYPNqnwzXS4UblZOb.jpg?alt=media&token=053f9a18-4b49-42c9-8f49-d5f42f86cfbd"
+       },
+       "enable": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "index": {
+     "integerValue": "1"
+    },
+    "categoryId": {
+     "stringValue": "AR3pBkaBm2bIPxLvT4BR"
+    },
+    "supplement": {
+     "stringValue": "Supplement +3.50 : naan et boisson 33cl"
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPriceHT": {
+     "doubleValue": 14.45
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "description": {
+     "stringValue": "Servi avec du riz basmati. Morceaux d'agneau préparés dans une sauce à base de crème fraîche avec amandes et noix de cajou doux."
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "rubrics": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "f2293942766e4a83f04f"
+       }
+      ]
+     }
+    },
+    "name": {
+     "stringValue": "Agneau korma"
+    },
+    "canOrder": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/k6d2vo5frKl706Kxdntf",
+   "fields": {
+    "unitPrice": {
+     "doubleValue": 3.5
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "categoryId": {
+     "stringValue": "IcJRQKWfXjzAnGtz70cH"
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "name": {
+     "stringValue": "Naan fromage"
+    },
+    "unitPriceHT": {
+     "doubleValue": 3.18
+    },
+    "description": {
+     "stringValue": "Galette de farine de blé fourrée au fromage"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2Fk6d2vo5frKl706Kxdntf.jpeg?alt=media&token=352cdd30-7021-4184-aab1-608d24bbd210"
+       }
+      }
+     }
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "index": {
+     "integerValue": "1"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "rubric": {
+     "arrayValue": {}
+    },
+    "vat": {
+     "integerValue": "10"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/kX3cepKPLv36bARU0KMG",
+   "fields": {
+    "description": {
+     "stringValue": ""
+    },
+    "name": {
+     "stringValue": "SANDWICH VEGE NAAN"
+    },
+    "categoryId": {
+     "nullValue": null
+    },
+    "unitPriceHT": {
+     "integerValue": "0"
+    },
+    "index": {
+     "integerValue": "1792687517151"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": false
+       },
+       "path": {
+        "stringValue": ""
+       }
+      }
+     }
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "0"
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "0"
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "displayApp": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/mG19ZwIUH2EB4EebZLv3",
+   "fields": {
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPriceHT": {
+     "doubleValue": 11.73
+    },
+    "description": {
+     "stringValue": "Plat complet, poulet préparé délicatement dans une sauce avec amandes, noix de cajou et riz basmati."
+    },
+    "rubrics": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "f2293942766e4a83f04f"
+       }
+      ]
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "index": {
+     "integerValue": "6"
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FmG19ZwIUH2EB4EebZLv3.jpg?alt=media&token=ffbfa116-f020-466c-aba2-f9346976820b"
+       }
+      }
+     }
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "name": {
+     "stringValue": "Poulet biryani"
+    },
+    "categoryId": {
+     "stringValue": "L3ufuMsxU3aiyY6kHR1s"
+    },
+    "rubric": {
+     "arrayValue": {}
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "supplement": {
+     "stringValue": "Supplement +3.50 : naan et boisson 33cl"
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "doubleValue": 12.9
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/tkZOuEBaPuYTVV3FX9ri",
+   "fields": {
+    "canOrder": {
+     "booleanValue": true
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "unitPriceHT": {
+     "doubleValue": 4.17
+    },
+    "description": {
+     "stringValue": "Bière"
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "5"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "categoryId": {
+     "stringValue": "ChRsrHiVqOp5qHqpxZEv"
+    },
+    "displayApp": {
+     "booleanValue": true
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "index": {
+     "integerValue": "0"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FtkZOuEBaPuYTVV3FX9ri.jpeg?alt=media&token=a20b7fb6-8255-4d81-97b0-5c6a0a709b61"
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "20"
+    },
+    "name": {
+     "stringValue": "Kingfisher 33 cl"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/uZiZqbfTvrMUxWP0cJUA",
+   "fields": {
+    "canOrder": {
+     "booleanValue": true
+    },
+    "categoryId": {
+     "stringValue": "jwz68n2Rq2GPPQzmRYbO"
+    },
+    "unitPriceHT": {
+     "doubleValue": 3.18
+    },
+    "description": {
+     "stringValue": "Boisson à base de yaourt, de lait et de sucre"
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "index": {
+     "integerValue": "0"
+    },
+    "name": {
+     "stringValue": "Lassi Mangue🥭 "
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FuZiZqbfTvrMUxWP0cJUA.jpeg?alt=media&token=2438ab99-6a93-4162-9b46-978315745e2d"
+       }
+      }
+     }
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "doubleValue": 3.5
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "discount": {
+        "integerValue": "0"
+       },
+       "canDiscount": {
+        "booleanValue": true
+       }
+      }
+     }
+    },
+    "displayApp": {
+     "booleanValue": true
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Product/wFq14tfKGGfqdcBHe61F",
+   "fields": {
+    "displayApp": {
+     "booleanValue": true
+    },
+    "tableDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "rubrics": {
+     "arrayValue": {}
+    },
+    "unitPriceHT": {
+     "doubleValue": 0.91
+    },
+    "description": {
+     "stringValue": ""
+    },
+    "takeawayDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "canOrder": {
+     "booleanValue": true
+    },
+    "vat": {
+     "integerValue": "10"
+    },
+    "categoryId": {
+     "stringValue": "CW1t5e0SEB7L6Mcp1kUc"
+    },
+    "index": {
+     "integerValue": "9"
+    },
+    "name": {
+     "stringValue": "Eau 50cl"
+    },
+    "image": {
+     "mapValue": {
+      "fields": {
+       "enable": {
+        "booleanValue": true
+       },
+       "path": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/cdn.we-eats.com/o/restaurants%2F0fh2hryLBErvnkR3qni8%2FwFq14tfKGGfqdcBHe61F.png?alt=media&token=3ce46431-bc4a-49af-9f9d-632a3a27f271"
+       }
+      }
+     }
+    },
+    "deliveryDiscount": {
+     "mapValue": {
+      "fields": {
+       "canDiscount": {
+        "booleanValue": true
+       },
+       "discount": {
+        "integerValue": "0"
+       }
+      }
+     }
+    },
+    "unitPrice": {
+     "integerValue": "1"
+    }
+   }
+  }
+ ],
+ "Rubric": [
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Rubric/FmJstNhuii6vI5dAE9b3",
+   "fields": {
+    "products": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "ogrjRJIxAZWz0KAosBBA"
+       },
+       {
+        "stringValue": "HMYHZ81qVGjpokBGV4f0"
+       },
+       {
+        "stringValue": "mbBtConGrDJ8ZBk0SfOw"
+       },
+       {
+        "stringValue": "X30Ul0PRfgOzKvWZp1kp"
+       },
+       {
+        "stringValue": "9r9nZLhIUQH13gifH9wv"
+       }
+      ]
+     }
+    },
+    "show": {
+     "booleanValue": true
+    },
+    "rubricName_trans": {
+     "mapValue": {
+      "fields": {
+       "PT": {
+        "stringValue": ""
+       },
+       "JA": {
+        "stringValue": ""
+       },
+       "IT": {
+        "stringValue": ""
+       },
+       "DE": {
+        "stringValue": ""
+       },
+       "EN": {
+        "stringValue": ""
+       },
+       "ES": {
+        "stringValue": ""
+       },
+       "CN": {
+        "stringValue": ""
+       },
+       "KO": {
+        "stringValue": ""
+       }
+      }
+     }
+    },
+    "multiple": {
+     "booleanValue": false
+    },
+    "shared": {
+     "booleanValue": true
+    },
+    "selectMax": {
+     "integerValue": "1"
+    },
+    "selectMin": {
+     "integerValue": "1"
+    },
+    "rubricName": {
+     "stringValue": "Boissons"
+    },
+    "allowSameMultiple": {
+     "booleanValue": false
+    },
+    "necessary": {
+     "booleanValue": true
+    },
+    "data": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "name": {
+           "stringValue": "Coca Zero"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "name": {
+           "stringValue": "Pepsi"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name": {
+           "stringValue": "Coca Cola "
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "CN": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name": {
+           "stringValue": "Pepsi Zero"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name": {
+           "stringValue": "7Up"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "JA": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "vat": {
+           "integerValue": "10"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "IT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "name": {
+           "stringValue": "Fanta"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name": {
+           "stringValue": "Oasis"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "IT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name": {
+           "stringValue": "Perrier"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "CN": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name": {
+           "stringValue": "Eau 50cl"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "name": {
+           "stringValue": "Mirinda fraise"
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "CN": {
+              "stringValue": ""
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "name": {
+           "stringValue": "Ice tea"
+          },
+          "name_trans": {
+           "mapValue": {
+            "fields": {
+             "CN": {
+              "stringValue": ""
+             },
+             "KO": {
+              "stringValue": ""
+             },
+             "PT": {
+              "stringValue": ""
+             },
+             "JA": {
+              "stringValue": ""
+             },
+             "IT": {
+              "stringValue": ""
+             },
+             "DE": {
+              "stringValue": ""
+             },
+             "EN": {
+              "stringValue": ""
+             },
+             "ES": {
+              "stringValue": ""
+             }
+            }
+           }
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "id": {
+     "stringValue": "FmJstNhuii6vI5dAE9b3"
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Rubric/Hz7pC8RsiKaLfmwtP13U",
+   "fields": {
+    "multiple": {
+     "booleanValue": true
+    },
+    "selectMax": {
+     "integerValue": "1"
+    },
+    "selectMin": {
+     "integerValue": "0"
+    },
+    "rubricName": {
+     "stringValue": "Naan au choix"
+    },
+    "shared": {
+     "booleanValue": true
+    },
+    "products": {
+     "arrayValue": {}
+    },
+    "necessary": {
+     "booleanValue": false
+    },
+    "show": {
+     "booleanValue": true
+    },
+    "allowSameMultiple": {
+     "booleanValue": false
+    },
+    "id": {
+     "stringValue": "Hz7pC8RsiKaLfmwtP13U"
+    },
+    "data": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "vat": {
+           "integerValue": "10"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name": {
+           "stringValue": "Naan nature"
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "unitPrice": {
+           "integerValue": "0"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "unitPriceHT": {
+           "integerValue": "0"
+          },
+          "name": {
+           "stringValue": "Naan fromage"
+          },
+          "vat": {
+           "integerValue": "10"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "projects/we-eats-88888/databases/(default)/documents/Restaurant/0fh2hryLBErvnkR3qni8/Rubric/f2293942766e4a83f04f",
+   "fields": {
+    "show": {
+     "booleanValue": true
+    },
+    "selectMin": {
+     "integerValue": "0"
+    },
+    "selectMax": {
+     "integerValue": "1"
+    },
+    "necessary": {
+     "booleanValue": false
+    },
+    "shared": {
+     "booleanValue": true
+    },
+    "id": {
+     "stringValue": "f2293942766e4a83f04f"
+    },
+    "rubricName": {
+     "stringValue": "Supplement"
+    },
+    "allowSameMultiple": {
+     "booleanValue": false
+    },
+    "products": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "1bWlicmRsB6BMdQy88YO"
+       },
+       {
+        "stringValue": "1hIlmNeuPjr6m92VR2as"
+       },
+       {
+        "stringValue": "3NJqNpdry7uiAtcbV7zC"
+       },
+       {
+        "stringValue": "3TMv3h7jJDwjEvTnrFZJ"
+       },
+       {
+        "stringValue": "F56TdrEWHNtooaJEfLJh"
+       },
+       {
+        "stringValue": "H4UvUoIpC2YTYj26cNM0"
+       },
+       {
+        "stringValue": "P1qAoM16BsxMDgLgpVVc"
+       },
+       {
+        "stringValue": "RHFI5DmAnwsJXGxgfWRT"
+       },
+       {
+        "stringValue": "WhMrOpyAuZNhkqOlHbE2"
+       },
+       {
+        "stringValue": "XjOZVaUo3FB95sL6zJfh"
+       },
+       {
+        "stringValue": "bQnOCfMGVOiZaONP2Ezm"
+       },
+       {
+        "stringValue": "en3sR6mE57WMns3NU6Sz"
+       },
+       {
+        "stringValue": "fClNBOMAha8xaZH6TLea"
+       },
+       {
+        "stringValue": "iHBWYPNqnwzXS4UblZOb"
+       },
+       {
+        "stringValue": "iv6Sy8VpDBpIKMz2T2nf"
+       },
+       {
+        "stringValue": "kKDTMiQQGerhqXvzCY4e"
+       },
+       {
+        "stringValue": "kt3HUlCjXj9BkJ6sf11t"
+       },
+       {
+        "stringValue": "mG19ZwIUH2EB4EebZLv3"
+       },
+       {
+        "stringValue": "mLMzoAW06eXThYtCwmaR"
+       },
+       {
+        "stringValue": "oICk50JPddZbREH2qqX2"
+       },
+       {
+        "stringValue": "rmZguvyk0QRK7wOKzYcO"
+       },
+       {
+        "stringValue": "u0WRwTfcH5K99ix2qp2F"
+       },
+       {
+        "stringValue": "ulS40nl40mPPBP71X5or"
+       },
+       {
+        "stringValue": "wFEADcWb8ZosATjMDayq"
+       },
+       {
+        "stringValue": "x3oxbVO3dpk8ppd43Scj"
+       },
+       {
+        "stringValue": "x93HabvLDbqvmGR2Swvh"
+       },
+       {
+        "stringValue": "ZT5dAyg38HJ0jbdHBmk1"
+       }
+      ]
+     }
+    },
+    "error": {
+     "stringValue": ""
+    },
+    "multiple": {
+     "booleanValue": true
+    },
+    "data": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "vat": {
+           "integerValue": "10"
+          },
+          "unitPriceHT": {
+           "doubleValue": 3.1818181818181817
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "name": {
+           "stringValue": "Naan nature + Boisson"
+          },
+          "unitPrice": {
+           "doubleValue": 3.5
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "vat": {
+           "integerValue": "10"
+          },
+          "displayApp": {
+           "booleanValue": true
+          },
+          "unitPrice": {
+           "doubleValue": 3.5
+          },
+          "name": {
+           "stringValue": "Naan fromage + Boisson"
+          },
+          "unitPriceHT": {
+           "doubleValue": 3.1818181818181817
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
