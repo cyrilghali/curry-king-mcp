@@ -138,6 +138,15 @@ def test_a_lost_answer_is_safe_to_retry(desk):
     assert len(desk.weeats.orders) == 1
 
 
+def test_a_refusal_after_a_lost_answer_never_says_not_ordered(desk):
+    code = desk.preview({"product_id": SAMOSA})["confirmation"]
+    desk.weeats.break_after_write = True
+    desk.call("place_order", confirmation=code)
+    desk.weeats.refuse = True
+    answer = desk.call("place_order", confirmation=code)
+    assert "may or may not have arrived" in answer and "Not ordered" not in answer
+
+
 def test_a_late_retry_does_not_send_a_stale_order(desk):
     code = desk.preview({"product_id": SAMOSA})["confirmation"]
     desk.weeats.refuse = True

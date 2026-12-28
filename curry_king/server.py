@@ -46,6 +46,7 @@ class Preview:
     total: float
     made_at: datetime
     record: dict | None = None
+    may_have_arrived: bool = False
     sent: bool = False
 
 
@@ -159,7 +160,16 @@ def build(weeats: WeEats, customer_file: Path = CUSTOMER_FILE, clock=now_in_pari
                     )
                 if preview.record is None:
                     preview.record = _final_record(preview)
-                weeats.create_order(confirmation, preview.record)
+                try:
+                    weeats.create_order(confirmation, preview.record)
+                except Unknown:
+                    preview.may_have_arrived = True
+                    raise
+                except NotSent as error:
+                    if preview.may_have_arrived:
+                        # The platform may refuse a repeat because the first one is already there.
+                        raise Unknown(str(error)) from error
+                    raise
                 preview.sent = True
             return {"placed": True, "order_number": preview.record["orderNbr"], **_describe(preview)}
 
