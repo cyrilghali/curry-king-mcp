@@ -25,6 +25,8 @@ The ordering page has no login: it writes each order straight into the site's Fi
 | `curry_king/people.py`, `history.py`, `files.py` | What is saved on your computer, the limit and the statistics |
 | `curry_king/show.py`, `view.html` | The text tables and the pages |
 
+To start from another restaurant, set the environment variable `CURRY_KING_RESTAURANT` to the last part of its link, such as `sushi62`.
+
 ## How is a release made?
 
 Run `uv version --bump minor` (or `patch`), add the version to `CHANGELOG.md` and to the install commands in `README.md`, and commit. Then push `main`, and after it the tag:
