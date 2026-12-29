@@ -56,9 +56,9 @@ In apps with slash commands, `menu`, `usual`, `setup` and `recap` do the common 
 An order starts cooking when it arrives, and it cannot be cancelled from here. So four things stand in the way:
 
 - **You approve it.** The server asks you itself, in a box that shows the whole order. Claude cannot answer for you. In an app without such boxes, Claude is told to ask in the chat and wait. That is an instruction, not a lock, so keep the app's permission prompt on for `place_order`.
-- **You get what you saw.** Just before sending, the server reads the menu again. It stops if the price, a dish or the pickup time moved. A preview lasts 30 minutes.
-- **It never sends twice.** Repeating a send cannot make a second order, even when the connection drops.
-- **There is a limit:** 3 orders an hour and 6 a day, counted across restarts.
+- **You get what you saw.** Just before sending, the server reads the menu again. It stops if a dish or a price changed, or if the pickup slipped by more than 10 minutes. A preview lasts 30 minutes.
+- **It never sends twice.** Repeating a send cannot make a second order. If the connection drops and nobody knows whether the order arrived, you are told to call the restaurant.
+- **There is a limit:** 3 orders an hour, 6 a day, and 250 € per order. Restarting does not reset it.
 
 To change or cancel an order, call the restaurant.
 
@@ -71,7 +71,7 @@ They stay in `~/.config/curry-king-mcp/` on your computer, in files only you can
 | `people.json` | Name, email, phone, favourite payment, favourite meals and last order of each person |
 | `orders.jsonl` | The orders sent, for the limit and the statistics |
 
-Say "forget Bob" to erase a person from both.
+Say "forget Bob" to erase a person from both. The time of their orders stays, without a name, for the limit.
 
 <details>
 <summary><b>What are all the tools?</b></summary>

@@ -1,7 +1,9 @@
 [project]
 name = "curry-king-mcp"
 version = "0.2.0"
-description = "Order takeaway at Indien Curry King from an agent."
+description = "Order takeaway from Indien Curry King, or any We-Eats restaurant, by asking an AI app."
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28",
@@ -32,6 +34,5 @@ testpaths = ["tests"]
 [dependency-groups]
 dev = [
     "pytest>=9",
-    "pytest-xdist>=3.6",
     "ruff>=0.14",
 ]
