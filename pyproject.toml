@@ -1,6 +1,6 @@
 [project]
 name = "curry-king-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Order takeaway at Indien Curry King from an agent."
 requires-python = ">=3.12"
 dependencies = [
@@ -30,4 +30,8 @@ select = ["E", "F", "I", "B", "UP"]
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.14"]
+dev = [
+    "pytest>=9",
+    "pytest-xdist>=3.6",
+    "ruff>=0.14",
+]

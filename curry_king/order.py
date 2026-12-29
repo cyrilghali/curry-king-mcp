@@ -274,7 +274,8 @@ def customer(first_name: str, last_name: str, email: str, phone: str) -> dict:
     match = re.fullmatch(r"(?:\+33|0033)?0?([1-9])(\d\d)(\d\d)(\d\d)(\d\d)", digits)
     if not match:
         raise Refused(f"{phone!r} is not a French phone number.")
-    fields = {"firstname": first_name.strip(), "lastname": last_name.strip(), "email": email.strip()}
+    given = {"firstname": first_name, "lastname": last_name, "email": email}
+    fields = {key: " ".join(value.split()) for key, value in given.items()}
     if not all(fields.values()) or "@" not in email:
         raise Refused("The restaurant needs a first name, a last name and an email address.")
     return {**fields, "phone": "+33 " + " ".join(match.groups())}

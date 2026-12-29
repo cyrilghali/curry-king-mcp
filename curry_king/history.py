@@ -23,54 +23,90 @@ class OrderLog:
         self._writing = threading.Lock()
 
     def check_limit(self, now: datetime) -> None:
-        """An order whose answer was lost counts, because the kitchen may have it."""
-        sent = [order["at"] for order in self._orders() if order["arrived"] != "no"]
-        for window, most in LIMITS:
-            recent = sorted(at for at in sent if now - at < window)
-            if len(recent) >= most:
-                hours = window // timedelta(hours=1)
-                raise Refused(
-                    f"Order limit reached: {most} in {'an hour' if hours == 1 else f'{hours} hours'}. "
-                    f"The next one can go at {recent[-most] + window:%H:%M on %d/%m}. Tell the person, and do not look "
-                    "for a way around it."
-                )
+        _check_limit(self._orders(), now)
 
-    def sending(self, code: str, now: datetime, order: dict) -> None:
+    def reserve(self, code: str, now: datetime, order: dict) -> None:
+        """Take a place under the limit before sending. The place comes first and the count second, so of two agents
+        sending at the same moment, the one whose line is later sees the other."""
         self._add({"code": code, "at": now.isoformat(), "arrived": "maybe", **order})
+        orders = self._orders()
+        try:
+            _check_limit(orders[: [o["code"] for o in orders].index(code)], now)
+        except Refused:
+            self.settle(code, arrived=False)
+            raise
 
     def settle(self, code: str, arrived: bool) -> None:
         self._add({"code": code, "arrived": "yes" if arrived else "no"})
+
+    def state(self, code: str) -> str | None:
+        """`yes`, `no`, `maybe` when the answer was lost, or None for an order that was never sent."""
+        return next((order["arrived"] for order in self._orders() if order["code"] == code), None)
 
     def arrived(self) -> list[dict]:
         return [order for order in self._orders() if order["arrived"] == "yes" and "lines" in order]
 
     def forget(self, person: str) -> None:
-        """Erase what they ordered. The time stays, without a name, so the limit still counts it."""
+        """Erase what they ordered and their name in other people's orders. The time stays, so the limit counts it."""
+        if not self._path.exists():
+            return
         with self._writing:
-            kept = [
-                {k: e[k] for k in ("code", "at", "arrived")} if e.get("person") == person else e for e in self._events()
-            ]
+            kept = []
+            for event in self._events(skip_unreadable=True):
+                if event.get("person") == person:
+                    event = {key: event[key] for key in ("code", "at", "arrived")}
+                for line in event.get("lines", []):
+                    line["for"] = "" if plain(line["for"]) == plain(person) else line["for"]
+                kept.append(event)
             draft = self._path.with_suffix(".tmp")
             draft.unlink(missing_ok=True)
             with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
-                file.writelines(json.dumps(entry, ensure_ascii=False) + "\n" for entry in kept)
+                file.writelines(json.dumps(event, ensure_ascii=False) + "\n" for event in kept)
             draft.replace(self._path)
 
-    def _events(self) -> list[dict]:
-        return [json.loads(line) for line in self._path.read_text().splitlines()] if self._path.exists() else []
+    def _events(self, skip_unreadable: bool = False) -> list[dict]:
+        events = []
+        for line in self._path.read_text().splitlines() if self._path.exists() else []:
+            try:
+                events.append(json.loads(line))
+            except ValueError as error:
+                if not skip_unreadable:
+                    raise Refused(
+                        f"{self._path} has a line that cannot be read: {line[:60]!r}. Nothing is sent until the person "
+                        "removes that line, because the order limit is counted there."
+                    ) from error
+        return events
 
     def _orders(self) -> list[dict]:
+        """Each order once, in the order they took their place."""
         orders: dict[str, dict] = {}
         for event in self._events():
-            # A retry keeps the time of the first try.
-            orders[event["code"]] = {**event, **orders.get(event["code"], {}), "arrived": event["arrived"]}
-        return [{**order, "at": datetime.fromisoformat(order["at"])} for order in orders.values()]
+            if "at" not in event:
+                orders[event["code"]]["arrived"] = event["arrived"]
+            else:
+                orders.pop(event["code"], None)
+                orders[event["code"]] = {**event, "at": datetime.fromisoformat(event["at"])}
+        return list(orders.values())
 
     def _add(self, event: dict) -> None:
         with self._writing:
-            self._path.parent.mkdir(parents=True, exist_ok=True)
+            self._path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             with os.fdopen(os.open(self._path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as file:
                 file.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+def _check_limit(orders: list[dict], now: datetime) -> None:
+    """An order whose answer was lost counts, because the kitchen may have it."""
+    sent = [order["at"] for order in orders if order["arrived"] != "no"]
+    for window, most in LIMITS:
+        recent = sorted(at for at in sent if now - at < window)
+        if len(recent) >= most:
+            hours = window // timedelta(hours=1)
+            raise Refused(
+                f"Order limit reached: {most} in {'an hour' if hours == 1 else f'{hours} hours'}. "
+                f"The next one can go at {recent[-most] + window:%H:%M on %d/%m}. Tell the person, and do not look "
+                "for a way around it."
+            )
 
 
 def in_period(orders: list[dict], period: str, now: datetime) -> list[dict]:

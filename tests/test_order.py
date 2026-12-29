@@ -35,7 +35,7 @@ def test_placing_twice_orders_once(desk):
     code = desk.code({"dish": SAMOSA})
     first, second = (desk.call("place_order", confirmation=code) for _ in range(2))
     assert first == second and "Order 1 is sent" in first
-    assert len(desk.weeats.orders) == 1
+    assert len(desk.weeats.orders) == desk.weeats.commits == 1
 
 
 def test_a_lost_answer_is_safe_to_retry(desk):
@@ -60,7 +60,7 @@ def test_a_late_retry_does_not_send_a_stale_order(desk):
     desk.weeats.refuse = True
     desk.call("place_order", confirmation=code)
     desk.weeats.refuse, desk.now = False, paris("2026-12-28T23:00")
-    assert "Too late to retry" in desk.call("place_order", confirmation=code)
+    assert "over 30 minutes old" in desk.call("place_order", confirmation=code)
     assert desk.weeats.orders == {}
 
 

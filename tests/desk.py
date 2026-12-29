@@ -49,6 +49,7 @@ class FakeWeEats:
         self.orders: dict[str, dict] = {}
         self.restaurants = {"indiencurryking", "sushi62"}
         self.menu_reads = 0
+        self.commits = 0
         self.numbers = 0
         self.break_after_write = False
         self.refuse = False
@@ -75,6 +76,8 @@ class FakeWeEats:
 
     def _commit(self, writes: list[dict]) -> httpx.Response:
         [write] = writes
+        self.commits += 1
+        assert write["currentDocument"] == {"exists": False}, "a repeat would write the order again"
         if self.refuse:
             return httpx.Response(403, text="PERMISSION_DENIED")
         name = write["update"]["name"]

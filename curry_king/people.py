@@ -18,7 +18,10 @@ class People:
         self._writing = threading.Lock()
 
     def all(self) -> dict[str, dict]:
-        return json.loads(self._path.read_text()) if self._path.exists() else {}
+        try:
+            return json.loads(self._path.read_text()) if self._path.exists() else {}
+        except ValueError as error:
+            raise o.Refused(f"{self._path} cannot be read. The person can repair it or delete it.") from error
 
     def find(self, name: str | None) -> tuple[str, dict]:
         """The person called `name`, or the only one saved when no name is given."""
@@ -76,6 +79,8 @@ class People:
             name, person = _find(people, name)
             if favourite is None:
                 del people[name]
+                # Version 0.1 kept its one customer here.
+                self._path.with_name("customer.json").unlink(missing_ok=True)
             elif o.plain(favourite) == LAST_ORDER:
                 person["last_order"] = None
             else:
@@ -87,7 +92,7 @@ class People:
             return name
 
     def _write(self, people: dict[str, dict]) -> None:
-        self._path.parent.mkdir(parents=True, exist_ok=True)
+        self._path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         draft = self._path.with_suffix(".tmp")
         draft.unlink(missing_ok=True)
         with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:

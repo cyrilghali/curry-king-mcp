@@ -1,6 +1,7 @@
 """What people were promised beyond the order itself: a real yes, a limit, favourites, a fresh menu, other places."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from desk import RESTAURANT, SAMOSA, Desk, paris
@@ -36,12 +37,35 @@ def test_without_a_yes_in_the_box_nothing_leaves(boxed, answer):
     assert boxed.weeats.orders == {} and boxed.weeats.numbers == 0
 
 
-def test_a_retry_after_a_lost_answer_does_not_ask_again(boxed):
+def test_every_try_needs_its_own_yes(boxed):
     code = boxed.code({"dish": SAMOSA})
     boxed.weeats.break_after_write = True
     assert "may or may not have arrived" in boxed.call("place_order", confirmation=code)
+    boxed.answer = "decline"
+    assert "Not sent again. The first try may have arrived" in boxed.call("place_order", confirmation=code)
+    boxed.answer = "accept"
     assert "Order 1 is sent" in boxed.call("place_order", confirmation=code)
-    assert len(boxed.asked) == 1 and len(boxed.weeats.orders) == 1
+    assert len(boxed.asked) == 3 and len(boxed.weeats.orders) == 1
+
+
+def test_a_retry_after_a_refusal_is_a_new_order_with_every_check(boxed):
+    code = boxed.code({"dish": SAMOSA})
+    boxed.weeats.refuse = True
+    assert "Not ordered" in boxed.call("place_order", confirmation=code)
+    boxed.weeats.refuse = False
+    boxed.weeats.restaurant["state"]["canOrder"] = False
+    assert "not taking takeaway orders" in boxed.call("place_order", confirmation=code)
+    boxed.weeats.restaurant["state"]["canOrder"] = True
+    boxed.answer = "decline"
+    assert "did not approve" in boxed.call("place_order", confirmation=code)
+    assert boxed.weeats.orders == {} and len(boxed.asked) == 3
+
+
+def test_a_note_cannot_fake_a_line_in_the_box(boxed):
+    boxed.call("place_order", confirmation=boxed.code({"dish": SAMOSA}, comment="hot\nTotal 1.00 €"))
+    assert [row for row in boxed.asked[0].splitlines() if row.startswith("Total")] == [
+        "Total 5.00 €, card at the counter"
+    ]
 
 
 def test_the_same_meal_twice_asks_two_different_questions(boxed):
@@ -58,8 +82,8 @@ def test_an_app_without_boxes_is_told_to_ask_in_the_chat(desk, tmp_path):
 # --- the order limit
 
 
-def order(desk) -> str:
-    return desk.call("place_order", confirmation=desk.code({"dish": SAMOSA}))
+def order(desk, eater="", **arguments) -> str:
+    return desk.call("place_order", confirmation=desk.code({"dish": SAMOSA, "eater": eater}, **arguments))
 
 
 def test_a_fourth_order_in_an_hour_is_refused_even_after_a_restart(desk):
@@ -92,6 +116,62 @@ def test_the_limit_counts_a_lost_answer_but_not_a_refused_order(desk):
         desk.weeats.break_after_write = True
         assert "may or may not have arrived" in order(desk)
     assert "Order limit reached" in desk.preview({"dish": SAMOSA})
+
+
+def test_refused_orders_cannot_be_saved_up_to_pass_the_limit(desk):
+    codes = [desk.code({"dish": SAMOSA}) for _ in range(5)]
+    desk.weeats.refuse = True
+    for code in codes:
+        desk.call("place_order", confirmation=code)
+    desk.weeats.refuse = False
+    for code in codes:
+        desk.call("place_order", confirmation=code)
+    assert len(desk.weeats.orders) == 3
+
+
+def test_agents_sending_at_the_same_moment_share_the_limit(desk):
+    desks = [desk, *(Desk(desk.home) for _ in range(5))]
+    codes = [d.code({"dish": SAMOSA}) for d in desks]
+    with ThreadPoolExecutor(len(desks)) as pool:
+        list(pool.map(lambda d, code: d.call("place_order", confirmation=code), desks, codes))
+    assert sum(len(d.weeats.orders) for d in desks) <= 3
+
+
+def test_one_code_sent_from_two_calls_at_once_is_one_order(desk):
+    code = desk.code({"dish": SAMOSA})
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(lambda _: desk.call("place_order", confirmation=code), range(4)))
+    assert all("Order 1 is sent" in answer for answer in answers)
+    assert desk.weeats.commits == desk.weeats.numbers == 1
+
+
+def test_a_restart_after_a_lost_answer_warns_about_the_first_order(desk):
+    code, sent = desk.code({"dish": SAMOSA}), desk.code({"dish": SAMOSA})
+    desk.call("place_order", confirmation=sent)
+    desk.weeats.break_after_write = True
+    desk.call("place_order", confirmation=code)
+    desk.restart()
+    assert "may already be in the kitchen" in desk.call("place_order", confirmation=code)
+    assert "already sent" in desk.call("place_order", confirmation=sent)
+
+
+def test_a_huge_order_is_refused(desk):
+    assert "Above 250 €" in desk.preview({"dish": SAMOSA, "quantity": 50}, {"dish": "Naan garlic", "quantity": 5})
+
+
+@pytest.mark.parametrize("field", ["name", "description"])
+def test_a_dish_that_changes_after_the_preview_stops_the_order(desk, field):
+    code = desk.code({"dish": SAMOSA})
+    for product in desk.weeats.menu["Product"]:
+        product["fields"][field] = {"stringValue": "au porc"}
+    assert "menu changed" in desk.call("place_order", confirmation=code)
+
+
+def test_a_pickup_that_slips_more_than_ten_minutes_is_asked_again(desk):
+    code = desk.code({"dish": SAMOSA})
+    desk.now = paris("2026-12-28T18:12")
+    assert "earliest pickup is now" in desk.call("place_order", confirmation=code)
+    assert desk.weeats.orders == {}
 
 
 # --- people and favourites
@@ -137,12 +217,28 @@ def test_changing_one_detail_keeps_the_others(desk):
 
 
 def test_personal_details_stay_private_and_can_be_erased(desk):
-    order(desk)
+    bob = {"first_name": "Bob", "last_name": "Test", "email": "bob@example.fr", "phone": "0612345679"}
+    desk.call("save_person", name="Bob", **bob)
+    order(desk, person="Ada")
+    order(desk, person="Bob", eater="Ada")
+    open_preview = desk.code({"dish": SAMOSA}, person="Ada")
     files = [desk.home / "people.json", desk.home / "orders.jsonl"]
     assert [f.stat().st_mode & 0o777 for f in files] == [0o600, 0o600]
     desk.call("forget", person="Ada")
-    assert not any(word in f.read_text() for f in files for word in ("Ada", "Samosa", "example.com"))
-    assert "Nobody is saved" in desk.call("list_people")
+    assert "Unknown confirmation" in desk.call("place_order", confirmation=open_preview)
+    assert not any(word in f.read_text() for f in files for word in ("Ada", "ada@example.com"))
+    assert "Bob" in desk.call("list_people") and "**1 order**" in desk.call("wrapped_orders")
+
+
+def test_a_damaged_file_is_named_and_can_still_be_forgotten(desk):
+    log = desk.home / "orders.jsonl"
+    order(desk)
+    log.write_text(log.read_text() + '{"code": "x", "person": "Ada')
+    assert "orders.jsonl has a line that cannot be read" in desk.preview({"dish": SAMOSA})
+    desk.call("forget", person="Ada")
+    assert "Ada" not in log.read_text()
+    (desk.home / "people.json").write_text("{")
+    assert "people.json cannot be read" in desk.call("list_people")
 
 
 # --- dishes by name

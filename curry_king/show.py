@@ -59,6 +59,7 @@ def line(ordered: dict, eater: str) -> dict:
     ]
     return {
         "dish": ordered["product"]["name"].strip(),
+        "description": (ordered["product"].get("description") or "").strip(),
         "quantity": ordered["quantity"],
         "options": options,
         "price": round(o.line_total(ordered), 2),
@@ -172,7 +173,8 @@ def question(view: dict) -> str:
     ]
     where = view["restaurant"]
     return "\n".join(
-        [
+        " ".join(row.split())
+        for row in [
             f"Send this order to {where['name']}? The kitchen starts cooking at once.",
             "",
             *rows,

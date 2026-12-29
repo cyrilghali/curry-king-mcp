@@ -31,7 +31,9 @@ from curry_king.weeats import PHOTOS, SITE, NotSent, Restaurant, Unknown, WeEats
 HOME = Path.home() / ".config" / "curry-king-mcp"
 CURRY_KING = "indiencurryking"
 PREVIEW_LASTS = timedelta(minutes=30)
+PICKUP_MAY_SLIP = timedelta(minutes=10)
 MENU_LASTS = timedelta(minutes=10)
+LARGEST_ORDER = 250
 VIEW_DATA = "curry-king/view"
 INSTRUCTIONS = """Orders takeaway from restaurants on We-Eats (order.we-eats.com). The default restaurant is Indien
 Curry King in Paris; for another one, pass its ordering link. The person picks the food up and pays at the counter.
@@ -204,7 +206,7 @@ def build(
         with readable_errors():
             log.check_limit(clock())
             name, buyer = people.find(person)
-            wanted, notes = [item.model_dump() for item in items], [comment.strip()]
+            wanted, notes = [item.model_dump() for item in items], [" ".join(comment.split())]
             links = {slug(restaurant)} if restaurant else set()
             for favourite in favourites:
                 eater, meal = people.favourite(favourite.person or person, favourite.name)
@@ -231,6 +233,8 @@ def build(
             least = (details.get("takeawaySettings") or {}).get("minimumPrice") or 0
             if total < least:
                 raise o.Refused(f"The minimum order is {least:.2f} €; this one is {total:.2f} €.")
+            if total > LARGEST_ORDER:
+                raise o.Refused(f"This order is {total:.2f} €. Above {LARGEST_ORDER} €, call the restaurant instead.")
             preview = Preview(
                 restaurant=chosen,
                 person=name,
@@ -278,9 +282,9 @@ def build(
     )
 
     def approval(confirmation: str, ctx: Context) -> Approval | Elicit[Approval]:
-        """Ask the person, when the app can. An order they already approved is not asked about again on a retry."""
+        """Ask the person before every try, when the app can. Only a call that sends nothing goes unasked."""
         preview = previews.get(confirmation)
-        if preview is None or preview.record is not None or not can_ask(ctx):
+        if preview is None or preview.sent or not can_ask(ctx):
             return Approval()
         return Elicit(show.question(_describe(preview, confirmation, "")), Approval)
 
@@ -297,9 +301,13 @@ def build(
         with readable_errors(), sending:
             preview = previews.get(confirmation)
             if preview is None:
-                raise o.Refused("Unknown confirmation. Call preview_order again.")
-            if answer.action != "accept" and preview.record is None:
-                raise o.Refused("Not sent: the person did not approve it. Ask what they want to change.")
+                raise o.Refused(_gone(log.state(confirmation)))
+            if answer.action != "accept" and not preview.sent:
+                raise o.Refused(
+                    "Not sent: the person did not approve it. Ask what they want to change."
+                    if preview.record is None
+                    else f"Not sent again. The first try may have arrived. {_call(preview)} to ask."
+                )
             if not preview.sent:
                 _send(preview, confirmation)
             number = preview.record["orderNbr"]
@@ -309,6 +317,8 @@ def build(
         return _shown(show.order_markdown(view), view, cancel)
 
     def _send(preview: Preview, code: str) -> None:
+        """`preview.record` stays set only while the order may be in the kitchen. A retry then sends that same record;
+        in every other case the order goes through all the checks again."""
         now = clock()
         if now - preview.made_at > PREVIEW_LASTS:
             raise o.Refused(
@@ -317,20 +327,20 @@ def build(
                 else f"Too late to retry. {_call(preview)} to ask if the order arrived."
             )
         if preview.record is None:
-            log.check_limit(now)
-            preview.record = _final_record(preview)
-        log.sending(
-            code,
-            now,
-            {
+            order = {
                 "person": preview.person,
                 "restaurant": preview.where["name"],
                 "lines": preview.lines,
                 "total": preview.total,
                 "payment": preview.payment,
                 "pickup": preview.pickup.isoformat(),
-            },
-        )
+            }
+            log.reserve(code, now, order)
+            try:
+                preview.record = _final_record(preview)
+            except Exception:
+                log.settle(code, arrived=False)
+                raise
         try:
             preview.restaurant.create_order(code, preview.record)
         except Unknown as error:
@@ -340,13 +350,14 @@ def build(
             if preview.may_have_arrived:
                 # The platform may refuse a repeat because the first one is already there.
                 raise Unknown(f"{error}. If it keeps failing: {_call(preview)}") from error
+            preview.record = None
             log.settle(code, arrived=False)
             raise
         preview.sent = True
         eaten = [{**item, "eater": ""} for item in preview.items]
         meal = {"restaurant": preview.restaurant.slug, "items": eaten, "comment": preview.comment}
         # The order is in the kitchen: a full disk must not make it look like it failed.
-        with suppress(OSError, ValueError):
+        with suppress(OSError, ValueError, o.Refused):
             log.settle(code, arrived=True)
             people.remember_order(preview.person, meal)
 
@@ -360,7 +371,7 @@ def build(
         if o.order_total(lines) != preview.total or _lines(lines, preview.items) != preview.lines:
             raise o.Refused("The menu changed since the preview. Call preview_order again.")
         pickup = o.pickup_time(details, "asap" if preview.asap else f"{preview.pickup:%Y-%m-%d %H:%M}", now)
-        if pickup - preview.pickup > PREVIEW_LASTS:
+        if pickup - preview.pickup > PICKUP_MAY_SLIP:
             raise o.Refused(f"The earliest pickup is now {pickup:%Y-%m-%d %H:%M}. Call preview_order again.")
         preview.pickup = pickup
         accepts = bool((details.get("settings") or {}).get("autoAcceptOrder"))
@@ -379,7 +390,8 @@ def build(
     @mcp.tool(title="See who is saved", annotations=ToolAnnotations(readOnlyHint=True), structured_output=False)
     def list_people() -> str:
         """Who is saved on this computer, how they like to pay, their favourites and their last order."""
-        saved = people.all()
+        with readable_errors():
+            saved = people.all()
         if not saved:
             return "Nobody is saved yet. Ask for first name, last name, email and phone, then call save_person."
         return "\n\n".join(_card(name, person) for name, person in saved.items())
@@ -426,7 +438,7 @@ def build(
             lines = o.cart(recent_menu(chosen), wanted)
             kept = _by_id(wanted, lines)
             owner = people.save_favourite(
-                person, name, {"restaurant": chosen.slug, "items": kept, "comment": comment.strip()}
+                person, name, {"restaurant": chosen.slug, "items": kept, "comment": " ".join(comment.split())}
             )
         return f"Saved for {owner}: {name}, {_meal(kept)} ({show.euros(o.order_total(lines))} today)."
 
@@ -446,6 +458,8 @@ def build(
             name = people.forget(person, favourite)
             if favourite is None:
                 log.forget(name)
+                for code in [code for code, preview in previews.items() if preview.person == name]:
+                    del previews[code]
         return f"Forgot {name}'s {favourite}." if favourite else f"Forgot {name} and everything saved about them."
 
     @mcp.prompt(title="See the menu")
@@ -487,6 +501,18 @@ def _describe(preview: Preview, code: str, title: str) -> dict:
         "comment": preview.comment,
         "name": f"{preview.contact['firstname']} {preview.contact['lastname']}",
     }
+
+
+def _gone(state: str | None) -> str:
+    """What to say about a confirmation this server no longer holds, usually because it restarted."""
+    if state == "yes":
+        return "That order was already sent. Do not send it again."
+    if state == "maybe":
+        return (
+            "That order may already be in the kitchen: its answer was lost. Do not preview it again before the person "
+            "has called the restaurant to ask."
+        )
+    return "Unknown confirmation. Call preview_order again."
 
 
 def _call(preview: Preview) -> str:
