@@ -6,7 +6,7 @@ import string
 import threading
 from collections.abc import Callable
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from importlib.metadata import version
 from importlib.resources import files
@@ -96,6 +96,10 @@ class Preview:
     record: dict | None = None
     may_have_arrived: bool = False
     sent: bool = False
+    first_pickup: datetime = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.first_pickup = self.pickup
 
 
 def now_in_paris() -> datetime:
@@ -327,6 +331,7 @@ def build(
                 else f"Too late to retry. {_call(preview)} to ask if the order arrived."
             )
         if preview.record is None:
+            people.find(preview.person)  # Another agent may have been told to forget them.
             order = {
                 "person": preview.person,
                 "restaurant": preview.where["name"],
@@ -339,7 +344,7 @@ def build(
             try:
                 preview.record = _final_record(preview)
             except Exception:
-                log.settle(code, arrived=False)
+                log.settle(code, now, arrived=False)
                 raise
         try:
             preview.restaurant.create_order(code, preview.record)
@@ -351,14 +356,14 @@ def build(
                 # The platform may refuse a repeat because the first one is already there.
                 raise Unknown(f"{error}. If it keeps failing: {_call(preview)}") from error
             preview.record = None
-            log.settle(code, arrived=False)
+            log.settle(code, now, arrived=False)
             raise
         preview.sent = True
         eaten = [{**item, "eater": ""} for item in preview.items]
         meal = {"restaurant": preview.restaurant.slug, "items": eaten, "comment": preview.comment}
         # The order is in the kitchen: a full disk must not make it look like it failed.
         with suppress(OSError, ValueError, o.Refused):
-            log.settle(code, arrived=True)
+            log.settle(code, now, arrived=True)
             people.remember_order(preview.person, meal)
 
     def _final_record(preview: Preview) -> dict:
@@ -371,7 +376,7 @@ def build(
         if o.order_total(lines) != preview.total or _lines(lines, preview.items) != preview.lines:
             raise o.Refused("The menu changed since the preview. Call preview_order again.")
         pickup = o.pickup_time(details, "asap" if preview.asap else f"{preview.pickup:%Y-%m-%d %H:%M}", now)
-        if pickup - preview.pickup > PICKUP_MAY_SLIP:
+        if pickup - preview.first_pickup > PICKUP_MAY_SLIP:
             raise o.Refused(f"The earliest pickup is now {pickup:%Y-%m-%d %H:%M}. Call preview_order again.")
         preview.pickup = pickup
         accepts = bool((details.get("settings") or {}).get("autoAcceptOrder"))

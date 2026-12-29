@@ -174,6 +174,27 @@ def test_a_pickup_that_slips_more_than_ten_minutes_is_asked_again(desk):
     assert desk.weeats.orders == {}
 
 
+def test_small_slips_do_not_add_up_over_several_tries(desk):
+    code = desk.code({"dish": SAMOSA})
+    desk.weeats.refuse = True
+    desk.now = paris("2026-12-28T18:09")
+    desk.call("place_order", confirmation=code)
+    desk.weeats.refuse = False
+    desk.now = paris("2026-12-28T18:18")
+    assert "earliest pickup is now" in desk.call("place_order", confirmation=code)
+    assert desk.weeats.orders == {}
+
+
+def test_an_order_stopped_by_a_new_menu_does_not_use_up_the_limit(desk):
+    codes = [desk.code({"dish": SAMOSA}) for _ in range(3)]
+    samosa = next(p for p in desk.weeats.menu["Product"] if p["name"].endswith(SAMOSA))
+    before, samosa["fields"]["name"] = samosa["fields"]["name"], {"stringValue": "Samosa au porc"}
+    for code in codes:
+        assert "menu changed" in desk.call("place_order", confirmation=code)
+    samosa["fields"]["name"] = before
+    assert "is sent" in order(desk)
+
+
 # --- people and favourites
 
 
@@ -228,6 +249,40 @@ def test_personal_details_stay_private_and_can_be_erased(desk):
     assert "Unknown confirmation" in desk.call("place_order", confirmation=open_preview)
     assert not any(word in f.read_text() for f in files for word in ("Ada", "ada@example.com"))
     assert "Bob" in desk.call("list_people") and "**1 order**" in desk.call("wrapped_orders")
+
+
+def test_forgetting_someone_stops_the_orders_another_agent_has_open(desk):
+    other = Desk(desk.home)
+    code = other.code({"dish": SAMOSA})
+    desk.call("forget", person="Ada")
+    assert "Nobody is saved" in other.call("place_order", confirmation=code)
+    assert other.weeats.orders == {} and not (desk.home / "orders.jsonl").exists()
+
+
+def test_an_order_whose_first_line_was_lost_still_counts(desk):
+    log = desk.home / "orders.jsonl"
+    for _ in range(3):
+        order(desk)
+    log.write_text("".join(line for line in log.read_text().splitlines(True) if '"lines"' not in line))
+    assert "Order limit reached" in desk.preview({"dish": SAMOSA})
+    assert "No orders" in desk.call("wrapped_orders")
+
+
+def test_unusual_characters_in_the_menu_do_not_damage_the_order_file(desk):
+    samosa = next(p for p in desk.weeats.menu["Product"] if p["name"].endswith(SAMOSA))
+    samosa["fields"]["description"] = {"stringValue": "Deux\u2028pièces"}
+    assert "is sent" in order(desk)
+    assert "**1 order**" in desk.call("wrapped_orders")
+
+
+def test_a_line_cut_inside_a_letter_is_named_and_can_be_cleared(desk):
+    log = desk.home / "orders.jsonl"
+    order(desk)
+    log.write_bytes(log.read_bytes() + '{"code": "é'.encode()[:-1])
+    assert "orders.jsonl has a line that cannot be read" in desk.preview({"dish": SAMOSA})
+    desk.call("forget", person="Ada")
+    desk.save_ada()
+    assert "Confirmation code" in desk.preview({"dish": SAMOSA})
 
 
 def test_a_damaged_file_is_named_and_can_still_be_forgotten(desk):

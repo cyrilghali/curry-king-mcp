@@ -33,11 +33,11 @@ class OrderLog:
         try:
             _check_limit(orders[: [o["code"] for o in orders].index(code)], now)
         except Refused:
-            self.settle(code, arrived=False)
+            self.settle(code, now, arrived=False)
             raise
 
-    def settle(self, code: str, arrived: bool) -> None:
-        self._add({"code": code, "arrived": "yes" if arrived else "no"})
+    def settle(self, code: str, now: datetime, arrived: bool) -> None:
+        self._add({"code": code, "settled": now.isoformat(), "arrived": "yes" if arrived else "no"})
 
     def state(self, code: str) -> str | None:
         """`yes`, `no`, `maybe` when the answer was lost, or None for an order that was never sent."""
@@ -61,12 +61,12 @@ class OrderLog:
             draft = self._path.with_suffix(".tmp")
             draft.unlink(missing_ok=True)
             with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
-                file.writelines(json.dumps(event, ensure_ascii=False) + "\n" for event in kept)
+                file.writelines(json.dumps(event) + "\n" for event in kept)
             draft.replace(self._path)
 
     def _events(self, skip_unreadable: bool = False) -> list[dict]:
         events = []
-        for line in self._path.read_text().splitlines() if self._path.exists() else []:
+        for line in self._path.read_text(errors="replace").splitlines() if self._path.exists() else []:
             try:
                 events.append(json.loads(line))
             except ValueError as error:
@@ -81,8 +81,10 @@ class OrderLog:
         """Each order once, in the order they took their place."""
         orders: dict[str, dict] = {}
         for event in self._events():
-            if "at" not in event:
-                orders[event["code"]]["arrived"] = event["arrived"]
+            if "settled" in event:
+                # `forget` in another agent can drop the first line of an order being sent. It still counts.
+                missing = {"code": event["code"], "at": datetime.fromisoformat(event["settled"])}
+                orders.setdefault(event["code"], missing)["arrived"] = event["arrived"]
             else:
                 orders.pop(event["code"], None)
                 orders[event["code"]] = {**event, "at": datetime.fromisoformat(event["at"])}
@@ -92,7 +94,7 @@ class OrderLog:
         with self._writing:
             self._path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             with os.fdopen(os.open(self._path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as file:
-                file.write(json.dumps(event, ensure_ascii=False) + "\n")
+                file.write(json.dumps(event) + "\n")
 
 
 def _check_limit(orders: list[dict], now: datetime) -> None:
