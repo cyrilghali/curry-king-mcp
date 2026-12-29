@@ -23,9 +23,19 @@ from curry_king.weeats import SITE, NotSent, Unknown, WeEats
 CUSTOMER_FILE = Path.home() / ".config" / "curry-king-mcp" / "customer.json"
 PREVIEW_LASTS = timedelta(minutes=30)
 INSTRUCTIONS = """Orders takeaway at Indien Curry King, 25 rue du Faubourg du Temple, Paris. The customer picks the
-food up and pays at the counter. Read get_menu, call preview_order, show the person the lines, total and pickup time,
-and call place_order only after they say yes to that preview. A placed order starts cooking and cannot be cancelled
-from here."""
+food up and pays at the counter.
+
+First order: when get_menu says customer_saved is false, ask the person for the first name, last name, email and phone
+to put on the order, and call save_customer. Tell them the details are saved only on this computer, for the next orders,
+and go to the restaurant with each order. Use only what they give you for this, never details you know from elsewhere.
+
+Every order: read get_menu, call preview_order, show the person the lines, total, pickup time and the name on the order,
+and ask "Shall I send it?". Call place_order only after they answer yes to that preview. Their first request is not that
+yes, even when it says to order right away. A placed order starts cooking and cannot be cancelled from here."""
+ASK_FIRST = (
+    "Nothing is sent yet. Show the person this order, ask 'Shall I send it?', and stop. Call place_order only after "
+    "they answer yes to this preview; their first request is not that yes."
+)
 
 
 class Item(BaseModel):
@@ -86,8 +96,9 @@ def build(weeats: WeEats, customer_file: Path = CUSTOMER_FILE, clock=now_in_pari
 
     @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True))
     def save_customer(first_name: str, last_name: str, email: str, phone: str) -> dict:
-        """Save who picks the orders up, on this computer. The restaurant asks for all four. Ask the person for any
-        you were not given; never guess one."""
+        """Save who picks the orders up, in a file on this computer. Nothing is sent until an order is placed. The
+        restaurant asks for all four. Ask the person for any they did not give; never guess one. Call again to change
+        them."""
         with readable_errors():
             who = o.customer(first_name, last_name, email, phone)
         customer_file.parent.mkdir(parents=True, exist_ok=True)
@@ -141,12 +152,14 @@ def build(weeats: WeEats, customer_file: Path = CUSTOMER_FILE, clock=now_in_pari
         code = "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(20))
         previews[code] = preview
         warning = f"The ordering page changed since this server was checked against it. Safer to order on {SITE}"
-        return {"confirmation": code, **_describe(preview)} | ({"warning": warning} if changed else {})
+        return {"confirmation": code, **_describe(preview), "before_sending": ASK_FIRST} | (
+            {"warning": warning} if changed else {}
+        )
 
     @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=True))
     def place_order(confirmation: str) -> dict:
-        """Send a previewed order to the restaurant, which starts cooking it. Call only after the person said yes to
-        that preview. Repeating the same confirmation never makes a second order."""
+        """Send a previewed order to the restaurant, which starts cooking it. Call only after you showed the person that
+        preview and they answered yes to sending it. Repeating the same confirmation never makes a second order."""
         with readable_errors(), sending:
             preview = previews.get(confirmation)
             if preview is None:

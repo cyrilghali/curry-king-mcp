@@ -13,6 +13,8 @@ An MCP server that orders takeaway at [Indien Curry King](https://order.we-eats.
 
 The restaurant accepts orders automatically and prints them in the kitchen, so there is no undo. To cancel, call 01 86 10 00 58.
 
+Claude is told to show you the order and wait for your yes before `place_order`. That is an instruction, not a lock: keep your app's permission prompt on for `place_order` if you want one.
+
 A code lasts 30 minutes. `place_order` stops if the price, the menu or the pickup time moved since the preview, and repeating a code never orders twice.
 
 ## Install
@@ -22,6 +24,10 @@ You need [uv](https://docs.astral.sh/uv/). From a clone of this repo:
 ```sh
 claude mcp add -s user curry-king -- uv run --directory "$PWD" curry-king-mcp
 ```
+
+## What does it need from you?
+
+On your first order, Claude asks for your first name, last name, email and phone, because the restaurant requires all four. They are saved in `~/.config/curry-king-mcp/customer.json` on your computer, readable only by you, and are sent to the restaurant only when you place an order. To change them, tell Claude the new ones. To remove them, delete the file.
 
 ## How does it order?
 
