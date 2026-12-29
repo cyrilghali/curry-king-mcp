@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-import os
-import threading
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from curry_king.files import append, locked, replace
 from curry_king.order import Refused, plain
 
 LIMITS = ((timedelta(hours=1), 3), (timedelta(days=1), 6))
@@ -20,24 +19,19 @@ class OrderLog:
 
     def __init__(self, path: Path) -> None:
         self._path = path
-        self._writing = threading.Lock()
 
     def check_limit(self, now: datetime) -> None:
         _check_limit(self._orders(), now)
 
     def reserve(self, code: str, now: datetime, order: dict) -> None:
-        """Take a place under the limit before sending. The place comes first and the count second, so of two agents
-        sending at the same moment, the one whose line is later sees the other."""
-        self._add({"code": code, "at": now.isoformat(), "arrived": "maybe", **order})
-        orders = self._orders()
-        try:
-            _check_limit(orders[: [o["code"] for o in orders].index(code)], now)
-        except Refused:
-            self.settle(code, now, arrived=False)
-            raise
+        """Take a place under the limit before sending, so agents sending at the same moment count each other."""
+        with locked(self._path):
+            self.check_limit(now)
+            self._add({"code": code, "at": now.isoformat(), "arrived": "maybe", **order})
 
-    def settle(self, code: str, now: datetime, arrived: bool) -> None:
-        self._add({"code": code, "settled": now.isoformat(), "arrived": "yes" if arrived else "no"})
+    def settle(self, code: str, arrived: bool) -> None:
+        with locked(self._path):
+            self._add({"code": code, "arrived": "yes" if arrived else "no"})
 
     def state(self, code: str) -> str | None:
         """`yes`, `no`, `maybe` when the answer was lost, or None for an order that was never sent."""
@@ -47,22 +41,19 @@ class OrderLog:
         return [order for order in self._orders() if order["arrived"] == "yes" and "lines" in order]
 
     def forget(self, person: str) -> None:
-        """Erase what they ordered and their name in other people's orders. The time stays, so the limit counts it."""
-        if not self._path.exists():
-            return
-        with self._writing:
-            kept = []
-            for event in self._events(skip_unreadable=True):
-                if event.get("person") == person:
-                    event = {key: event[key] for key in ("code", "at", "arrived")}
-                for line in event.get("lines", []):
-                    line["for"] = "" if plain(line["for"]) == plain(person) else line["for"]
-                kept.append(event)
-            draft = self._path.with_suffix(".tmp")
-            draft.unlink(missing_ok=True)
-            with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
-                file.writelines(json.dumps(event) + "\n" for event in kept)
-            draft.replace(self._path)
+        """Erase what they ordered. The time stays, so the limit counts it."""
+        with locked(self._path):
+            if self._path.exists():
+                kept = [
+                    {key: event[key] for key in ("code", "at", "arrived")}
+                    if plain(event.get("person", "")) == plain(person)
+                    else event
+                    for event in self._events(skip_unreadable=True)
+                ]
+                # Version 0.2.0 also kept who ate each dish.
+                for line in (line for event in kept for line in event.get("lines", [])):
+                    line.pop("for", None)
+                replace(self._path, "".join(json.dumps(event) + "\n" for event in kept))
 
     def _events(self, skip_unreadable: bool = False) -> list[dict]:
         events = []
@@ -81,20 +72,16 @@ class OrderLog:
         """Each order once, in the order they took their place."""
         orders: dict[str, dict] = {}
         for event in self._events():
-            if "settled" in event:
-                # `forget` in another agent can drop the first line of an order being sent. It still counts.
-                missing = {"code": event["code"], "at": datetime.fromisoformat(event["settled"])}
-                orders.setdefault(event["code"], missing)["arrived"] = event["arrived"]
+            if "at" not in event:
+                # Its first line can be gone, when the person removed a damaged one.
+                orders.get(event["code"], {})["arrived"] = event["arrived"]
             else:
                 orders.pop(event["code"], None)
                 orders[event["code"]] = {**event, "at": datetime.fromisoformat(event["at"])}
         return list(orders.values())
 
     def _add(self, event: dict) -> None:
-        with self._writing:
-            self._path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            with os.fdopen(os.open(self._path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as file:
-                file.write(json.dumps(event) + "\n")
+        append(self._path, json.dumps(event) + "\n")
 
 
 def _check_limit(orders: list[dict], now: datetime) -> None:

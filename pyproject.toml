@@ -1,11 +1,12 @@
 [project]
 name = "curry-king-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "Order takeaway from Indien Curry King, or any We-Eats restaurant, by asking an AI app."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
+    "filelock>=3.20",
     "httpx>=0.28",
     "mcp>=2.3.0,<3",
     "tzdata",

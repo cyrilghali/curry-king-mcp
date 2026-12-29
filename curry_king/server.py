@@ -335,7 +335,8 @@ def build(
             order = {
                 "person": preview.person,
                 "restaurant": preview.where["name"],
-                "lines": preview.lines,
+                # Who eats what stays out: `forget` could not find a name typed in passing.
+                "lines": [{k: v for k, v in line.items() if k != "for"} for line in preview.lines],
                 "total": preview.total,
                 "payment": preview.payment,
                 "pickup": preview.pickup.isoformat(),
@@ -344,7 +345,7 @@ def build(
             try:
                 preview.record = _final_record(preview)
             except Exception:
-                log.settle(code, now, arrived=False)
+                log.settle(code, arrived=False)
                 raise
         try:
             preview.restaurant.create_order(code, preview.record)
@@ -356,14 +357,14 @@ def build(
                 # The platform may refuse a repeat because the first one is already there.
                 raise Unknown(f"{error}. If it keeps failing: {_call(preview)}") from error
             preview.record = None
-            log.settle(code, now, arrived=False)
+            log.settle(code, arrived=False)
             raise
         preview.sent = True
         eaten = [{**item, "eater": ""} for item in preview.items]
         meal = {"restaurant": preview.restaurant.slug, "items": eaten, "comment": preview.comment}
         # The order is in the kitchen: a full disk must not make it look like it failed.
         with suppress(OSError, ValueError, o.Refused):
-            log.settle(code, now, arrived=True)
+            log.settle(code, arrived=True)
             people.remember_order(preview.person, meal)
 
     def _final_record(preview: Preview) -> dict:
@@ -576,6 +577,11 @@ class readable_errors:
             ) from error
         if isinstance(error, httpx.HTTPError):
             raise ToolError(f"Could not read the menu from We-Eats ({error}). Nothing was ordered.") from error
+        if isinstance(error, OSError):
+            raise ToolError(
+                f"Could not use the files on this computer ({error}). This try sent nothing. If an earlier try of this "
+                "order got no clear answer, the person should call the restaurant before a new one."
+            ) from error
 
 
 def main() -> None:

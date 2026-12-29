@@ -2,9 +2,12 @@
 
 import json
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 
 import pytest
 from desk import RESTAURANT, SAMOSA, Desk, paris
+
+from curry_king.history import OrderLog
 
 USUAL = [{"dish": "butter chicken", "options": ["Naan fromage + Boisson"]}, {"dish": "Samosa", "quantity": 2}]
 
@@ -155,6 +158,16 @@ def test_a_restart_after_a_lost_answer_warns_about_the_first_order(desk):
     assert "already sent" in desk.call("place_order", confirmation=sent)
 
 
+def test_an_unreadable_file_after_a_lost_answer_never_says_nothing_was_ordered(desk):
+    code = desk.code({"dish": SAMOSA})
+    desk.weeats.break_after_write = True
+    desk.call("place_order", confirmation=code)
+    desk.restart()
+    (desk.home / "orders.jsonl").chmod(0)
+    answer = desk.call("place_order", confirmation=code)
+    assert "Nothing was ordered" not in answer and "call the restaurant" in answer
+
+
 def test_a_huge_order_is_refused(desk):
     assert "Above 250 €" in desk.preview({"dish": SAMOSA, "quantity": 50}, {"dish": "Naan garlic", "quantity": 5})
 
@@ -259,13 +272,60 @@ def test_forgetting_someone_stops_the_orders_another_agent_has_open(desk):
     assert other.weeats.orders == {} and not (desk.home / "orders.jsonl").exists()
 
 
-def test_an_order_whose_first_line_was_lost_still_counts(desk):
+def test_the_name_of_someone_who_only_eats_is_never_kept(desk):
+    order(desk, eater="Bob")
+    assert "Bob" not in (desk.home / "orders.jsonl").read_text()
+
+
+def test_forgetting_someone_cleans_what_version_0_2_0_saved(desk):
     log = desk.home / "orders.jsonl"
-    for _ in range(3):
-        order(desk)
-    log.write_text("".join(line for line in log.read_text().splitlines(True) if '"lines"' not in line))
-    assert "Order limit reached" in desk.preview({"dish": SAMOSA})
-    assert "No orders" in desk.call("wrapped_orders")
+    order(desk)
+    log.write_text(log.read_text().replace('"dish":', '"for": "Bob", "dish":'))
+    desk.call("save_person", name="Bob", first_name="Bob", last_name="T", email="b@example.com", phone="0612345679")
+    desk.call("forget", person="Bob")
+    assert "Bob" not in log.read_text() and "**1 order**" in desk.call("wrapped_orders")
+
+
+def test_removing_a_damaged_line_leaves_the_rest_usable(desk):
+    log = desk.home / "orders.jsonl"
+    order(desk)
+    order(desk)
+    log.write_text("".join(log.read_text().splitlines(True)[1:]))
+    assert "is sent" in order(desk) and "**2 orders**" in desk.call("wrapped_orders")
+
+
+def test_a_folder_that_cannot_be_written_says_so_and_sends_nothing(desk):
+    code = desk.code({"dish": SAMOSA})
+    desk.home.chmod(0o500)
+    answer = desk.call("place_order", confirmation=code)
+    desk.home.chmod(0o700)
+    assert "This try sent nothing" in answer and desk.weeats.orders == {}
+
+
+def test_forgetting_someone_while_another_agent_orders_loses_no_order(tmp_path):
+    mine, other = OrderLog(tmp_path / "orders.jsonl"), OrderLog(tmp_path / "orders.jsonl")
+    days = [paris("2026-01-01T12:00") + timedelta(days=n) for n in range(100)]
+
+    def order_every_day():
+        for day in days:
+            other.reserve(str(day), day, {"person": "Bob"})
+
+    with ThreadPoolExecutor(1) as pool:
+        ordering = pool.submit(order_every_day)
+        while not ordering.done():
+            mine.forget("Ada")
+    ordering.result()
+    assert [day for day in days if mine.state(str(day)) is None] == []
+
+
+def test_tries_blocked_by_a_damaged_file_do_not_use_up_the_limit(desk):
+    log = desk.home / "orders.jsonl"
+    codes = [desk.code({"dish": SAMOSA}) for _ in range(3)]
+    log.write_text("{\n")
+    for code in codes:
+        assert "cannot be read" in desk.call("place_order", confirmation=code)
+    log.write_text(log.read_text().removeprefix("{\n"))
+    assert "is sent" in order(desk)
 
 
 def test_unusual_characters_in_the_menu_do_not_damage_the_order_file(desk):

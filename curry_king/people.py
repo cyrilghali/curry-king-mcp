@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import json
-import os
-import threading
 from pathlib import Path
 
 from curry_king import order as o
+from curry_king.files import locked, replace
 
 LAST_ORDER = "last order"
 
@@ -15,7 +14,6 @@ LAST_ORDER = "last order"
 class People:
     def __init__(self, path: Path) -> None:
         self._path = path
-        self._writing = threading.Lock()
 
     def all(self) -> dict[str, dict]:
         try:
@@ -39,7 +37,7 @@ class People:
 
     def save(self, name: str, contact: dict[str, str | None], payment: str | None) -> tuple[str, dict]:
         """Add a person, or change only the details given for someone already saved."""
-        with self._writing:
+        with locked(self._path):
             people = self.all()
             key = next((k for k in people if o.plain(k) == o.plain(name)), name.strip())
             person = people.get(key) or {"contact": {}, "payment": None, "favourites": {}, "last_order": None}
@@ -57,7 +55,7 @@ class People:
     def save_favourite(self, name: str | None, favourite: str, meal: dict) -> str:
         if o.plain(favourite) == LAST_ORDER:
             raise o.Refused(f"{LAST_ORDER!r} is kept up to date by itself. Pick another name.")
-        with self._writing:
+        with locked(self._path):
             people = self.all()
             name, person = _find(people, name)
             person["favourites"] = {k: v for k, v in person["favourites"].items() if o.plain(k) != o.plain(favourite)}
@@ -66,7 +64,7 @@ class People:
             return name
 
     def remember_order(self, name: str, meal: dict) -> None:
-        with self._writing:
+        with locked(self._path):
             people = self.all()
             if name in people:
                 people[name]["last_order"] = meal
@@ -74,7 +72,7 @@ class People:
 
     def forget(self, name: str, favourite: str | None) -> str:
         """Remove one favourite, or the person and everything saved about them."""
-        with self._writing:
+        with locked(self._path):
             people = self.all()
             name, person = _find(people, name)
             if favourite is None:
@@ -92,12 +90,7 @@ class People:
             return name
 
     def _write(self, people: dict[str, dict]) -> None:
-        self._path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        draft = self._path.with_suffix(".tmp")
-        draft.unlink(missing_ok=True)
-        with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
-            json.dump(people, file, ensure_ascii=False, indent=1)
-        draft.replace(self._path)
+        replace(self._path, json.dumps(people, ensure_ascii=False, indent=1))
 
 
 def _find(people: dict[str, dict], name: str | None) -> tuple[str, dict]:

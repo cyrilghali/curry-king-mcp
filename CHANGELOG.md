@@ -2,6 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor version may change a tool.
 
+## 0.2.1 (2026-12-29)
+
+Fixed:
+
+- "Forget Bob" now covers orders that someone else picked up for Bob: who eats what is no longer saved.
+- Several AI apps can order and forget people at the same moment without losing an order from the limit.
+- Tries blocked by a damaged `orders.jsonl` no longer use up the order limit.
+- A folder that cannot be written gives a clear message instead of a bare error.
+- The photo menu no longer leaves a hole next to the open dish.
+
+The README now shows an example order, how to check the install and what to do when something fails.
+
 ## 0.2.0 (2026-12-29)
 
 New:
