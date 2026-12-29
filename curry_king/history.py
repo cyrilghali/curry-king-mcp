@@ -1,0 +1,136 @@
+"""The orders sent from this computer: a cap on how many can leave, and the numbers behind `wrapped`."""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+from collections import Counter
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from curry_king.order import Refused, plain
+
+LIMITS = ((timedelta(hours=1), 3), (timedelta(days=1), 6))
+DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+class OrderLog:
+    """One line per event, only ever added, so a restart or a second agent still counts every order."""
+
+    def __init__(self, path: Path) -> None:
+        self._path = path
+        self._writing = threading.Lock()
+
+    def check_limit(self, now: datetime) -> None:
+        """An order whose answer was lost counts, because the kitchen may have it."""
+        sent = [order["at"] for order in self._orders() if order["arrived"] != "no"]
+        for window, most in LIMITS:
+            recent = sorted(at for at in sent if now - at < window)
+            if len(recent) >= most:
+                hours = window // timedelta(hours=1)
+                raise Refused(
+                    f"Order limit reached: {most} in {'an hour' if hours == 1 else f'{hours} hours'}. "
+                    f"The next one can go at {recent[-most] + window:%H:%M on %d/%m}. Tell the person, and do not look "
+                    "for a way around it."
+                )
+
+    def sending(self, code: str, now: datetime, order: dict) -> None:
+        self._add({"code": code, "at": now.isoformat(), "arrived": "maybe", **order})
+
+    def settle(self, code: str, arrived: bool) -> None:
+        self._add({"code": code, "arrived": "yes" if arrived else "no"})
+
+    def arrived(self) -> list[dict]:
+        return [order for order in self._orders() if order["arrived"] == "yes" and "lines" in order]
+
+    def forget(self, person: str) -> None:
+        """Erase what they ordered. The time stays, without a name, so the limit still counts it."""
+        with self._writing:
+            kept = [
+                {k: e[k] for k in ("code", "at", "arrived")} if e.get("person") == person else e for e in self._events()
+            ]
+            draft = self._path.with_suffix(".tmp")
+            draft.unlink(missing_ok=True)
+            with os.fdopen(os.open(draft, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
+                file.writelines(json.dumps(entry, ensure_ascii=False) + "\n" for entry in kept)
+            draft.replace(self._path)
+
+    def _events(self) -> list[dict]:
+        return [json.loads(line) for line in self._path.read_text().splitlines()] if self._path.exists() else []
+
+    def _orders(self) -> list[dict]:
+        orders: dict[str, dict] = {}
+        for event in self._events():
+            # A retry keeps the time of the first try.
+            orders[event["code"]] = {**event, **orders.get(event["code"], {}), "arrived": event["arrived"]}
+        return [{**order, "at": datetime.fromisoformat(order["at"])} for order in orders.values()]
+
+    def _add(self, event: dict) -> None:
+        with self._writing:
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            with os.fdopen(os.open(self._path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as file:
+                file.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+def in_period(orders: list[dict], period: str, now: datetime) -> list[dict]:
+    if period == "all time":
+        return orders
+    if period == "this month":
+        return [order for order in orders if (order["at"].year, order["at"].month) == (now.year, now.month)]
+    year = now.year - (period == "last year")
+    return [order for order in orders if order["at"].year == year]
+
+
+def wrapped(orders: list[dict]) -> dict:
+    """What someone's orders say about them. `orders` holds at least one."""
+    dishes, photos = Counter(), {}
+    for order in orders:
+        for line in order["lines"]:
+            dishes[line["dish"]] += line["quantity"]
+            photos[line["dish"]] = line["photo"] or photos.get(line["dish"])
+    pickups = [datetime.fromisoformat(order["pickup"]) for order in orders]
+    biggest = max(orders, key=lambda order: order["total"])
+    count, eaten = len(orders), sum(dishes.values())
+    first, last = min(o["at"] for o in orders), max(o["at"] for o in orders)
+    return {
+        "orders": count,
+        "spent": round(sum(order["total"] for order in orders), 2),
+        "dishes": eaten,
+        "different": len(dishes),
+        "top": [{"dish": dish, "times": times, "photo": photos[dish]} for dish, times in dishes.most_common(5)],
+        "naans": sum(times for dish, times in dishes.items() if "naan" in plain(dish).split()),
+        "day": DAYS[Counter(at.weekday() for at in pickups).most_common(1)[0][0]],
+        "hour": Counter(at.hour for at in pickups).most_common(1)[0][0],
+        "days": [sum(at.weekday() == day for at in pickups) for day in range(7)],
+        "biggest": {"total": round(biggest["total"], 2), "on": f"{biggest['at']:%d %B %Y}"},
+        "weeks_in_a_row": _longest_run(sorted({(at.date() - timedelta(days=at.weekday())) for at in pickups})),
+        "restaurants": [name for name, _ in Counter(order["restaurant"] for order in orders).most_common(3)],
+        "since": f"{first:%d %B %Y}",
+        "until": f"{last:%d %B %Y}",
+        "type": _type(count, eaten, dishes, pickups),
+    }
+
+
+def _longest_run(mondays: list) -> int:
+    best = run = 1
+    for before, after in zip(mondays, mondays[1:], strict=False):
+        run = run + 1 if after - before == timedelta(days=7) else 1
+        best = max(best, run)
+    return best
+
+
+def _type(count: int, eaten: int, dishes: Counter, pickups: list[datetime]) -> dict:
+    """The first description that fits, from the most telling to the least."""
+    favourite, times = dishes.most_common(1)[0]
+    if count < 3:
+        return {"name": "The Newcomer", "why": "Fewer than three orders so far. Too early to judge you."}
+    if sum(at.hour >= 22 or at.hour < 5 for at in pickups) * 2 >= count:
+        return {"name": "The Night Owl", "why": "At least half of your orders are picked up after 10 pm."}
+    if eaten >= count * 5:
+        return {"name": "The Host", "why": f"{eaten / count:.0f} dishes per order. Either you share, or you should."}
+    if times * 2 >= eaten:
+        return {"name": "The Loyalist", "why": f"{favourite} is at least half of everything you order."}
+    if len(dishes) * 4 >= eaten * 3:
+        return {"name": "The Explorer", "why": "You rarely order the same dish twice."}
+    return {"name": "The Regular", "why": "You know what you like, and you still leave room for a surprise."}

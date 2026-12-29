@@ -3,7 +3,7 @@
   "name": "plain",
   "items": [
    {
-    "product_id": "k6d2vo5frKl706Kxdntf",
+    "dish": "k6d2vo5frKl706Kxdntf",
     "quantity": 2,
     "options": []
    }
@@ -100,14 +100,14 @@
   "name": "supplement",
   "items": [
    {
-    "product_id": "1bWlicmRsB6BMdQy88YO",
+    "dish": "1bWlicmRsB6BMdQy88YO",
     "quantity": 2,
     "options": [
      "Naan fromage + Boisson"
     ]
    },
    {
-    "product_id": "aj0sUQLxQZrKyErgXbIY",
+    "dish": "aj0sUQLxQZrKyErgXbIY",
     "quantity": 1,
     "options": []
    }
@@ -251,7 +251,7 @@
   "name": "sandwich_with_drink",
   "items": [
    {
-    "product_id": "X30Ul0PRfgOzKvWZp1kp",
+    "dish": "X30Ul0PRfgOzKvWZp1kp",
     "quantity": 1,
     "options": [
      "Coca Cola"
@@ -374,17 +374,17 @@
   "name": "beer_and_mixed_vat",
   "items": [
    {
-    "product_id": "tkZOuEBaPuYTVV3FX9ri",
+    "dish": "tkZOuEBaPuYTVV3FX9ri",
     "quantity": 3,
     "options": []
    },
    {
-    "product_id": "iHBWYPNqnwzXS4UblZOb",
+    "dish": "iHBWYPNqnwzXS4UblZOb",
     "quantity": 1,
     "options": []
    },
    {
-    "product_id": "uZiZqbfTvrMUxWP0cJUA",
+    "dish": "uZiZqbfTvrMUxWP0cJUA",
     "quantity": 1,
     "options": []
    }
@@ -552,24 +552,24 @@
   "name": "many",
   "items": [
    {
-    "product_id": "mG19ZwIUH2EB4EebZLv3",
+    "dish": "mG19ZwIUH2EB4EebZLv3",
     "quantity": 1,
     "options": [
      "Naan nature + Boisson"
     ]
    },
    {
-    "product_id": "IDXUVZGzj6UqlndHDCre",
+    "dish": "IDXUVZGzj6UqlndHDCre",
     "quantity": 3,
     "options": []
    },
    {
-    "product_id": "W4UXbue172WoQk5tvpcm",
+    "dish": "W4UXbue172WoQk5tvpcm",
     "quantity": 7,
     "options": []
    },
    {
-    "product_id": "wFq14tfKGGfqdcBHe61F",
+    "dish": "wFq14tfKGGfqdcBHe61F",
     "quantity": 1,
     "options": []
    }

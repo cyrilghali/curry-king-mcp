@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-tool="">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu and order</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --muted: #f5f5f4; --line: #e4e2df; --text: #1c1917; --quiet: #57534e;
+    --accent: #9a3412; --on-accent: #ffffff; --radius: 8px;
+    font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1c1917; --muted: #292524; --line: #44403c; --text: #fafaf9; --quiet: #b8b2ac;
+    --accent: #fdba74; --on-accent: #1c1917;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--surface); color: var(--text); }
+  h1 { font-size: 20px; line-height: 1.2; font-weight: 650; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: 15px; font-weight: 650; }
+  h3 { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: var(--radius);
+    min-height: 32px; padding: 4px 12px; cursor: pointer; transition: background .15s ease-out; }
+  button:hover { background: var(--muted); }
+  button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button.main:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .quiet { color: var(--quiet); }
+  .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #status { padding: 24px 16px; }
+
+  .menu { display: flex; flex-direction: column; height: 100vh; max-height: 680px; border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; }
+  .menu > header { padding: 16px 16px 12px; display: grid; gap: 4px; }
+  nav { display: flex; gap: 8px; padding: 0 16px 12px; overflow-x: auto; border-bottom: 1px solid var(--line);
+    scrollbar-width: none; flex: none; }
+  nav button { white-space: nowrap; flex: none; }
+  .dishes { flex: 1; overflow-y: auto; padding: 0 16px 16px; }
+  section { scroll-margin-top: 0; }
+  section h2 { padding: 16px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(168px, 45%), 1fr)); gap: 12px; }
+  .dish { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .dish > .photo { aspect-ratio: 4 / 3; background: var(--muted); width: 100%; object-fit: cover; display: grid;
+    place-items: center; color: var(--quiet); font-size: 12px; }
+  .dish .body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .dish p { font-size: 12.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .dish .foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dish.gone .photo { filter: grayscale(1); opacity: .6; }
+  .dish.open { grid-column: 1 / -1; flex-direction: row; border-color: var(--accent); }
+  .dish.open > .photo { width: 34%; aspect-ratio: auto; max-height: 260px; }
+  .dish.open p { -webkit-line-clamp: none; display: block; }
+  fieldset { border: 0; padding: 8px 0 0; }
+  legend { font-weight: 600; padding: 0; }
+  label { display: flex; gap: 8px; align-items: center; min-height: 28px; cursor: pointer; }
+  input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+  .problem { color: var(--accent); font-weight: 600; }
+  .cart { border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex: none; }
+  .cart ul { list-style: none; padding: 0; flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cart li { flex: none; }
+
+  .order { border: 1px solid var(--line); border-radius: var(--radius); max-width: 560px; }
+  .order > * { padding: 16px; }
+  .order > * + * { border-top: 1px solid var(--line); }
+  .order header { display: grid; gap: 4px; }
+  .order ol { list-style: none; display: grid; gap: 12px; }
+  .order li { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; overflow-wrap: anywhere; }
+  .order .photo { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; background: var(--muted); }
+  .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 650; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+  dt { color: var(--quiet); }
+  dd { overflow-wrap: anywhere; }
+
+  .wrapped { border: 1px solid var(--line); border-radius: var(--radius); max-width: 640px; overflow: hidden; }
+  .wrapped header { background: var(--accent); color: var(--on-accent); padding: 24px; display: grid; gap: 4px; }
+  .wrapped header h1 { font-size: 36px; line-height: 1.05; letter-spacing: -.02em; }
+  .wrapped .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 16px; padding: 24px; }
+  .wrapped .numbers dt { order: 2; }
+  .wrapped .numbers div { display: flex; flex-direction: column; }
+  .wrapped .numbers dd { font-size: 22px; white-space: nowrap; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .wrapped .part { padding: 16px 24px 24px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+  .wrapped ol { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .wrapped li { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
+  .wrapped .photo { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; background: var(--muted); }
+  .bar { height: 6px; border-radius: 3px; background: var(--accent); margin-top: 6px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; text-align: center; font-size: 12px; }
+  .week i { display: block; background: var(--accent); border-radius: 3px 3px 0 0; margin-bottom: 4px; }
+  @media (max-width: 420px) { .dish.open { flex-direction: column; } .dish.open > .photo { width: 100%; aspect-ratio: 16 / 9; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<main id="view"><p id="status" class="quiet" role="status">Loading…</p></main>
+<script>
+  const DATA = "curry-king/view";
+  const PAYS = { cash: "cash", card: "card", meal_voucher: "meal voucher" };
+  const view = document.getElementById("view");
+  const euros = (n) => n.toFixed(2) + " €";
+
+  // Dish names come from the restaurant, so everything is added as text, never as HTML.
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else if (key === "class") node.className = value;
+      else if (value === true) node.setAttribute(key, "");
+      else if (value !== false && value != null) node.setAttribute(key, value);
+    }
+    node.append(...children.filter((c) => c != null && c !== ""));
+    return node;
+  }
+
+  function photo(item, blank) {
+    const empty = () => el("div", { class: "photo", "aria-hidden": "true" }, blank);
+    if (!item.photo) return empty();
+    const image = el("img", { class: "photo", src: item.photo, alt: "", loading: "lazy", decoding: "async" });
+    image.addEventListener("error", () => image.replaceWith(empty()));
+    return image;
+  }
+
+  // --- the app around this page, over the MCP Apps messages
+
+  let nextId = 1, host = {}, args = {}, asked = false;
+  const waiting = new Map();
+  const post = (message) => window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+  const notify = (method, params = {}) => post({ method, params });
+  const request = (method, params) => new Promise((resolve, reject) => {
+    waiting.set(nextId, { resolve, reject });
+    post({ id: nextId++, method, params });
+  });
+
+  function theme(context) {
+    const dark = context?.theme ? context.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }
+
+  function say(text) {
+    view.replaceChildren(el("p", { id: "status", class: "quiet", role: "status" }, text));
+  }
+
+  async function show(result) {
+    const data = result?._meta?.[DATA];
+    if (data) return { menu: showMenu, order: showOrder, wrapped: showWrapped }[data.kind](data);
+    if (result?.isError || !host.hostCapabilities?.serverTools || asked) return say("See the answer in the chat.");
+    // Some apps drop the data meant for this page. The tools with a page only read, so asking again is safe.
+    asked = true;
+    try {
+      await show(await request("tools/call", { name: document.documentElement.dataset.tool, arguments: args }));
+    } catch {
+      say("See the answer in the chat.");
+    }
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || event.data?.jsonrpc !== "2.0") return;
+    const { id, method, params, result, error } = event.data;
+    if (method === "ui/notifications/tool-input") args = params?.arguments ?? {};
+    else if (method === "ui/notifications/tool-result") show(params);
+    else if (method === "ui/notifications/host-context-changed") theme(params);
+    else if (method === "ping" || method === "ui/resource-teardown") post({ id, result: {} });
+    else if (!method && waiting.has(id)) {
+      const { resolve, reject } = waiting.get(id);
+      waiting.delete(id);
+      error ? reject(new Error(error.message)) : resolve(result);
+    }
+  });
+
+  theme();
+  request("ui/initialize", {
+    protocolVersion: "2026-01-26",
+    appInfo: { name: "curry-king", version: "1" },
+    appCapabilities: {},
+  }).then((answer) => {
+    host = answer;
+    theme(host.hostContext);
+    notify("ui/notifications/initialized");
+    new ResizeObserver(() => notify("ui/notifications/size-changed", {
+      height: view.querySelector(".menu") ? 680 : Math.ceil(view.getBoundingClientRect().height),
+    })).observe(view);
+  });
+
+  // --- menu
+
+  function showMenu(data) {
+    const cart = [];
+    const canSend = Boolean(host.hostCapabilities?.message) && data.taking_orders;
+    const bar = el("div", { class: "cart" });
+    const where = data.restaurant;
+
+    const drawCart = () => {
+      if (!cart.length) {
+        bar.replaceChildren(el("p", { class: "quiet" }, "Add dishes, then see the whole order before anything is sent."));
+        return;
+      }
+      const total = cart.reduce((sum, line) => sum + line.quantity * line.price, 0);
+      const ask = el("button", { class: "main", type: "button", onclick: async () => {
+        ask.disabled = true;
+        const wanted = cart.map((l) => `- ${l.quantity} × ${l.name}${l.options.length ? ` (${l.options.join(", ")})` : ""}`);
+        try {
+          await request("ui/message", { role: "user", content: [{ type: "text",
+            text: `Preview this order at ${where.name} (${where.site}):\n${wanted.join("\n")}` }] });
+          ask.textContent = "Asked in the chat";
+        } catch {
+          ask.disabled = false;
+          ask.textContent = "Try again";
+        }
+      } }, `Preview · ${euros(total)}`);
+      bar.replaceChildren(
+        el("ul", { "aria-label": "Your dishes" }, ...cart.map((line) => el("li", {}, el("button", {
+          type: "button", "aria-label": `Remove one ${line.name}`, onclick: () => {
+            if (--line.quantity === 0) cart.splice(cart.indexOf(line), 1);
+            drawCart();
+          } }, `${line.quantity} × ${line.name}  −`)))),
+        ask,
+      );
+    };
+
+    const add = (dish, options, price) => {
+      const same = cart.find((l) => l.name === dish.name && l.options.join() === options.join());
+      if (same) same.quantity++;
+      else cart.push({ name: dish.name, options, price, quantity: 1 });
+      drawCart();
+    };
+
+    const card = (dish) => {
+      const root = el("article", { class: "dish" + (dish.unavailable ? " gone" : "") });
+      const draw = (open) => {
+        root.classList.toggle("open", open);
+        const problem = el("p", { class: "problem", role: "alert" });
+        const groups = open ? dish.options.map((group, index) => el("fieldset", {},
+          el("legend", {}, group.name + (group.min ? ` (choose ${group.min})` : " (optional)")),
+          ...group.choices.map((choice) => el("label", {},
+            el("input", { type: group.max === 1 && group.min === 1 ? "radio" : "checkbox", name: `${dish.id}-${index}`, value: choice.name }),
+            el("span", {}, choice.name + (choice.extra ? ` +${euros(choice.extra)}` : "")))))) : [];
+        const confirm = () => {
+          const picked = groups.map((g) => [...g.querySelectorAll("input:checked")].map((i) => i.value));
+          const wrong = dish.options.find((g, i) => picked[i].length < g.min || (g.max && picked[i].length > g.max));
+          if (wrong) {
+            problem.textContent = `${wrong.name}: choose ${wrong.min && wrong.min === wrong.max ? wrong.min : wrong.max ? `up to ${wrong.max}` : `at least ${wrong.min}`}.`;
+            return;
+          }
+          const extra = dish.options.flatMap((g, i) => g.choices.filter((c) => picked[i].includes(c.name))).reduce((s, c) => s + c.extra, 0);
+          add(dish, picked.flat(), dish.price + extra);
+          draw(false);
+          root.querySelector("button")?.focus();
+        };
+        const buttons = !canSend || dish.unavailable ? [] : open
+          ? [el("button", { type: "button", onclick: () => draw(false) }, "Close"), el("button", { type: "button", class: "main", onclick: confirm }, "Add")]
+          : [el("button", { type: "button", "aria-label": `Add ${dish.name}`, onclick: () => {
+              if (!dish.options.length) return add(dish, [], dish.price);
+              draw(true);
+              root.querySelector("input")?.focus();
+            } }, "Add")];
+        root.replaceChildren(photo(dish, "No photo"), el("div", { class: "body" },
+          el("h3", {}, dish.name),
+          dish.unavailable ? el("p", { class: "quiet" }, dish.unavailable) : null,
+          dish.description ? el("p", { class: "quiet", title: open ? null : dish.description }, dish.description) : null,
+          ...groups, open ? problem : null,
+          el("div", { class: "foot" }, el("span", { class: "price" }, euros(dish.price)), el("span", { style: "display:flex;gap:8px" }, ...buttons))));
+      };
+      draw(false);
+      return root;
+    };
+
+    const sections = data.menu.map((s) => el("section", { "aria-label": s.category },
+      el("h2", {}, s.category), el("div", { class: "grid" }, ...s.dishes.map(card))));
+    drawCart();
+    view.replaceChildren(el("div", { class: "menu" },
+      el("header", {},
+        el("h1", {}, where.name),
+        el("p", { class: "quiet" }, [where.address, where.phone].filter(Boolean).join(" · ")),
+        el("p", {}, data.taking_orders ? `Open. Earliest pickup ${data.earliest_pickup}.` : data.reason),
+        where.message ? el("p", { class: "quiet" }, where.message) : null),
+      el("nav", { "aria-label": "Categories" }, ...data.menu.map((s, i) => el("button", {
+        type: "button", onclick: () => sections[i].scrollIntoView({ block: "start", behavior: "smooth" }) }, s.category))),
+      el("div", { class: "dishes", tabindex: "0", role: "region", "aria-label": "Dishes" }, ...sections),
+      canSend ? bar : null));
+  }
+
+  // --- order
+
+  function showOrder(data) {
+    const where = data.restaurant;
+    const facts = [["Pickup", data.pickup], ["At", `${where.name}, ${where.address}`], ["Name", data.name],
+      ["Pay", `${PAYS[data.payment]}, at the counter`], ["Note", data.comment]].filter(([, value]) => value);
+    view.replaceChildren(el("div", { class: "order" },
+      el("header", {}, el("h1", {}, data.title), el("p", { class: "quiet" }, "The kitchen gets it only after your yes.")),
+      el("ol", {}, ...data.lines.map((line) => el("li", {}, photo(line, ""),
+        el("div", {}, el("h3", {}, `${line.quantity} × ${line.dish}`),
+          line.options.length ? el("p", { class: "quiet" }, line.options.join(", ")) : null,
+          line.for ? el("p", { class: "quiet" }, `for ${line.for}`) : null),
+        el("span", { class: "price" }, euros(line.price))))),
+      el("p", { class: "total" }, el("span", {}, "Total"), el("span", { class: "price" }, euros(data.total))),
+      el("dl", {}, ...facts.flatMap(([name, value]) => [el("dt", {}, name), el("dd", {}, value)]))));
+  }
+
+  // --- wrapped
+
+  function showWrapped(data) {
+    const most = Math.max(...data.top.map((d) => d.times)), busiest = Math.max(...data.days);
+    const number = (name, value) => el("div", {}, el("dt", {}, name), el("dd", {}, String(value)));
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    view.replaceChildren(el("div", { class: "wrapped" },
+      el("header", {}, el("p", {}, `${data.person ? `${data.person}'s` : "Everyone's"} curry wrapped, ${data.period}`),
+        el("h1", {}, data.type.name), el("p", {}, data.type.why)),
+      el("dl", { class: "numbers" }, number(data.orders > 1 ? "orders" : "order", data.orders), number("spent", euros(data.spent)),
+        number("dishes", data.dishes), data.naans ? number("naans", data.naans) : null,
+        number(data.weeks_in_a_row > 1 ? "weeks in a row" : "week in a row", data.weeks_in_a_row)),
+      el("div", { class: "part" }, el("h2", {}, "Top dishes"), el("ol", {}, ...data.top.map((dish) => el("li", {}, photo(dish, ""),
+        el("div", {}, el("h3", {}, dish.dish), el("div", { class: "bar", style: `width:${100 * dish.times / most}%` })),
+        el("span", { class: "price" }, `${dish.times} ×`))))),
+      el("div", { class: "part" }, el("h2", {}, `Your moment: ${data.day}, around ${data.hour}:00`),
+        el("div", { class: "week", role: "img", "aria-label": days.map((d, i) => `${d} ${data.days[i]}`).join(", ") },
+          ...days.map((day, i) => el("div", {}, el("i", { style: `height:${Math.max(2, 56 * data.days[i] / busiest)}px` }), day))),
+        el("p", { class: "quiet" }, `Biggest order: ${euros(data.biggest.total)} on ${data.biggest.on}.`))));
+  }
+</script>
+</html>

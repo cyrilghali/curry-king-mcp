@@ -7,10 +7,11 @@ tests/fixtures/site_orders.json holds what the page's code produced; keep the tw
 from __future__ import annotations
 
 import re
+import unicodedata
+from collections.abc import Iterable
 from datetime import datetime, timedelta
+from difflib import get_close_matches
 from zoneinfo import ZoneInfo
-
-from curry_king.weeats import SITE
 
 PARIS = ZoneInfo("Europe/Paris")
 TAKEAWAY = 1
@@ -91,14 +92,34 @@ def cart(sections: list[dict], items: list[dict]) -> list[dict]:
     """Match each requested item to the menu and tick its options."""
     if not items:
         raise Refused("The order is empty.")
-    products = {p["id"]: p for s in sections for p in s["products"]}
-    return [_line(products, item) for item in items]
+    products = [p for s in sections for p in s["products"]]
+    return [_line(find_dish(products, item["dish"]), item) for item in items]
 
 
-def _line(products: dict[str, dict], item: dict) -> dict:
-    product = products.get(item["product_id"])
-    if product is None:
-        raise Refused(f"No product {item['product_id']!r} on the menu. Take product_id from get_menu.")
+def plain(name: str) -> str:
+    """`Crème brûlée 🍮` and `creme brulee` are the same dish to someone ordering it."""
+    letters = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return " ".join(re.findall(r"[a-z0-9]+", letters.lower())) or name.strip()
+
+
+def find_dish(products: list[dict], wanted: str) -> dict:
+    """A dish by id, or by name when only one dish has it."""
+    if found := next((p for p in products if p["id"] == wanted), None):
+        return found
+    named = [p for p in products if plain(p["name"]) == plain(wanted)]
+    if len(named) == 1:
+        return named[0]
+    if named:
+        choices = "; ".join(f"{p['id']} at {p['unitPrice']:.2f} € {p.get('description') or ''}".strip() for p in named)
+        raise Refused(f"Several dishes are called {wanted!r}. Use the id of the right one: {choices}.")
+    names = {plain(p["name"]): p["name"].strip() for p in products}
+    close = [names[n] for n in get_close_matches(plain(wanted), names, n=4, cutoff=0.5)]
+    close += [n for key, n in names.items() if plain(wanted) in key and n not in close][:4]
+    hint = f"Close names: {', '.join(close)}." if close else "Take the name from get_menu."
+    raise Refused(f"No dish {wanted!r} on the menu. {hint}")
+
+
+def _line(product: dict, item: dict) -> dict:
     name = product["name"].strip()
     if reason := why_unavailable(product):
         raise Refused(f"{name} cannot be ordered: {reason}.")
@@ -142,7 +163,15 @@ def line_total(line: dict, price: str = "unitPrice") -> float:
 
 
 def order_total(lines: list[dict], price: str = "unitPrice") -> float:
-    return sum(line_total(line, price) for line in lines)
+    return _running_total(line_total(line, price) for line in lines)
+
+
+def _running_total(amounts: Iterable[float]) -> float:
+    """Added one by one like the page does. sum() corrects rounding on the way and ends a hair apart."""
+    total = 0
+    for amount in amounts:
+        total += amount
+    return total
 
 
 # --- pickup
@@ -153,7 +182,9 @@ def check_open(restaurant: dict) -> None:
     if (restaurant.get("state") or {}).get("canOrder") is not True or not settings.get("takeaway"):
         raise Refused("The restaurant is not taking takeaway orders right now.")
     if settings.get("externalSource") or takeaway.get("discount"):
-        raise Refused(f"The restaurant now uses a menu source or discount this server does not read. Order on {SITE}")
+        raise Refused(
+            f"This restaurant uses a menu source or a discount that is not supported. Order on {restaurant['site']}"
+        )
 
 
 def payment_methods(restaurant: dict) -> list[str]:
@@ -265,7 +296,7 @@ def record(
 ) -> dict:
     """Every field of the page's order except createdAt and confirmedAt, which the database stamps."""
     total, net = order_total(lines), order_total(lines, "unitPriceHT")
-    vat_total = sum(line_total(line) - line_total(line, "unitPriceHT") for line in lines)
+    vat_total = _running_total(line_total(line) - line_total(line, "unitPriceHT") for line in lines)
     return {
         "paymentIntentId": None,
         "isPaid": False,
@@ -340,7 +371,11 @@ def _record_line(line: dict) -> dict:
         "subtotal": total,
         "subtotalHT": net,
     }
-    return result | {key: product[key] for key in ("vat", "kitchenName") if product.get(key) is not None}
+    if "vat" in product:
+        result["vat"] = product["vat"]
+    if product.get("kitchenName"):
+        result["kitchenName"] = product["kitchenName"]
+    return result
 
 
 def _vat_detail(lines: list[dict]) -> dict[str, float]:
