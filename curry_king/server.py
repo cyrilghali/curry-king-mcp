@@ -8,6 +8,7 @@ import string
 import threading
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -65,7 +66,7 @@ def now_in_paris() -> datetime:
 
 
 def build(weeats: WeEats, customer_file: Path = CUSTOMER_FILE, clock=now_in_paris) -> MCPServer:
-    mcp = MCPServer("curry-king", instructions=INSTRUCTIONS)
+    mcp = MCPServer("curry-king", version=version("curry-king-mcp"), instructions=INSTRUCTIONS)
     previews: dict[str, Preview] = {}
     sending = threading.Lock()
 

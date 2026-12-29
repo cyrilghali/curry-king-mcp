@@ -19,11 +19,13 @@ A code lasts 30 minutes. `place_order` stops if the price, the menu or the picku
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/). From a clone of this repo:
+You need [uv](https://docs.astral.sh/uv/). This installs version 0.1.0 in Claude Code:
 
 ```sh
-claude mcp add -s user curry-king -- uv run --directory "$PWD" curry-king-mcp
+claude mcp add -s user curry-king -- uvx --from git+https://github.com/cyrilghali/curry-king-mcp@v0.1.0 curry-king-mcp
 ```
+
+To update, run `claude mcp remove -s user curry-king`, then the command above with the newest version from the [releases](https://github.com/cyrilghali/curry-king-mcp/releases).
 
 ## What does it need from you?
 
@@ -46,3 +48,11 @@ uv run pytest
 ```
 
 The tests use a fake We-Eats and never contact the restaurant. Do not test `place_order` for real: it makes food.
+
+## Release
+
+1. Run `uv version --bump minor` (or `patch`).
+2. Add the version's section to `CHANGELOG.md`, and put the new version in the install command above.
+3. Commit, then run `git tag "v$(uv version --short)"` and `git push origin main --tags`.
+
+GitHub then runs the tests and publishes the release with those notes. It stops if the tag and the project version differ, or if the changelog has no section for it.
